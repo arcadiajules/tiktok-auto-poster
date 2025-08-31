@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Arcadia Trends</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0a;
+            --surface: #161616;
+            --border: #2a2a2a;
+            --text: #f0f0f0;
+            --text-muted: #888;
+            --pink: #FE2C55;
+            --pink-glow: rgba(254, 44, 85, 0.15);
+            --cyan: #25F4EE;
+        }
+        body {
+            font-family: 'Segoe UI', -apple-system, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            background: rgba(10,10,10,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .brand-icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--cyan), var(--pink));
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+        }
+        .brand-tag {
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: var(--pink-glow);
+            color: var(--pink);
+            font-weight: 600;
+        }
+        .topbar-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-left: 16px;
+            transition: color 0.2s;
+        }
+        .topbar-nav a:hover { color: var(--text); }
+        .content {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+        .content h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--cyan), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .effective-date {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 36px;
+        }
+        .content h2 {
+            font-size: 1.15rem;
+            margin: 32px 0 12px;
+            color: var(--text);
+        }
+        .content p, .content li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        .content ul {
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+        .content a { color: var(--cyan); text-decoration: underline; }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px;
+            font-size: 0.85rem;
+        }
+        .data-table th, .data-table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .data-table th {
+            color: var(--text);
+            font-weight: 600;
+            background: var(--surface);
+        }
+        .data-table td { color: var(--text-muted); }
+        footer {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        footer a { color: var(--text-muted); text-decoration: none; margin: 0 12px; }
+        footer a:hover { color: var(--text); }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="brand">
+        <div class="brand-icon">&#9835;</div>
+        <span>Arcadia Trends</span>
+        <span class="brand-tag">TikTok</span>
+    </div>
+    <div class="topbar-nav">
+        <a href="{{ B }}/">Home</a>
+        <a href="{{ B }}/dashboard">Dashboard</a>
+        <a href="{{ B }}/terms">Terms</a>
+    </div>
+</div>
+
+<div class="content">
+    <h1>Privacy Policy</h1>
+    <p class="effective-date">Effective Date: March 1, 2026</p>
+
+    <p>Arcadia Trends ("we," "us," or "our") respects your privacy and is committed to protecting your personal data. This Privacy Policy explains what information we collect when you use the Arcadia Trends application and related services (the "Service"), how we use it, and your rights regarding that data.</p>
+
+    <h2>1. Information We Collect</h2>
+    <p>We collect the minimum data necessary to provide the Service:</p>
+
+    <table class="data-table">
+        <tr>
+            <th>Data</th>
+            <th>Source</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td>TikTok display name &amp; avatar</td>
+            <td>TikTok Login Kit (OAuth)</td>
+            <td>Display creator identity in the app before posting</td>
+        </tr>
+        <tr>
+            <td>TikTok open_id</td>
+            <td>TikTok Login Kit (OAuth)</td>
+            <td>Identify your TikTok account for posting</td>
+        </tr>
+        <tr>
+            <td>OAuth access &amp; refresh tokens</td>
+            <td>TikTok Login Kit (OAuth)</td>
+            <td>Authenticate API requests to post content on your behalf</td>
+        </tr>
+        <tr>
+            <td>Content you create (captions, images, videos)</td>
+            <td>You, via the Service</td>
+            <td>Upload to TikTok as you direct</td>
+        </tr>
+        <tr>
+            <td>Post history &amp; queue data</td>
+            <td>Generated by the Service</td>
+            <td>Display your posting activity and manage scheduled content</td>
+        </tr>
+    </table>
+
+    <h2>2. Information We Do NOT Collect</h2>
+    <ul>
+        <li>We do not access your TikTok followers, following lists, or direct messages</li>
+        <li>We do not collect analytics or engagement data from your TikTok posts</li>
+        <li>We do not use cookies for advertising or tracking purposes</li>
+        <li>We do not sell, rent, or share your personal data with third parties for marketing</li>
+        <li>We do not collect data from minors (users must be 18+ or the age of majority in their jurisdiction)</li>
+    </ul>
+
+    <h2>3. How We Use Your Data</h2>
+    <p>We use your data solely to:</p>
+    <ul>
+        <li>Authenticate your TikTok account and maintain your login session</li>
+        <li>Display your creator identity (name, avatar) within the app so you can verify which account will post</li>
+        <li>Upload content (photos, videos, captions) to TikTok when you initiate a post</li>
+        <li>Maintain your content queue, post history, and worker status</li>
+        <li>Apply the privacy level, interaction settings, and disclosure options you select for each post</li>
+    </ul>
+
+    <h2>4. Data Storage and Security</h2>
+    <p>All data is stored locally on the server running the Service. Specifically:</p>
+    <ul>
+        <li>OAuth tokens are stored in local JSON files, accessible only to the Service process</li>
+        <li>Post history and queue data are stored in local JSON files</li>
+        <li>No data is transmitted to external servers other than TikTok's official API endpoints</li>
+        <li>Media files (images, generated videos) are stored temporarily during processing and may be retained for post history</li>
+    </ul>
+    <p>We implement reasonable security measures to protect your data, including limiting file system access and using HTTPS for all TikTok API communications.</p>
+
+    <h2>5. Data Retention</h2>
+    <ul>
+        <li><strong>OAuth tokens:</strong> Stored as long as your account is connected. Deleted when you disconnect your account or when tokens expire and cannot be refreshed.</li>
+        <li><strong>Post history:</strong> Retained for as long as you use the Service. You may request deletion at any time.</li>
+        <li><strong>Queue data:</strong> Completed and dropped jobs are retained for activity display. Active queue items are processed and updated in real time.</li>
+    </ul>
+
+    <h2>6. Third-Party Services</h2>
+    <p>The Service interacts with the following third-party services:</p>
+    <ul>
+        <li><strong>TikTok API</strong> — Used to authenticate your account and post content. Your use of TikTok is subject to <a href="https://www.tiktok.com/legal/terms-of-service" target="_blank">TikTok's Terms of Service</a> and <a href="https://www.tiktok.com/legal/privacy-policy" target="_blank">TikTok's Privacy Policy</a>.</li>
+        <li><strong>Product websites (Amazon, Etsy, etc.)</strong> — When you paste a product URL, the Service fetches publicly available product information (title, images, price) to generate your post. No account credentials for these sites are used or stored.</li>
+    </ul>
+
+    <h2>7. Your Rights</h2>
+    <p>You have the right to:</p>
+    <ul>
+        <li><strong>Disconnect:</strong> Revoke the Service's access to your TikTok account at any time through your TikTok account settings or by disconnecting within the app</li>
+        <li><strong>Access:</strong> View all data the Service holds about you via the dashboard (post history, queue, account info)</li>
+        <li><strong>Delete:</strong> Request deletion of your data by contacting us at the email below</li>
+        <li><strong>Control:</strong> Set privacy levels, interaction permissions, and commercial disclosures for every post before it is published</li>
+    </ul>
+
+    <h2>8. Children's Privacy</h2>
+    <p>The Service is not intended for use by anyone under the age of 18 (or the age of majority in their jurisdiction). We do not knowingly collect personal data from minors. If we learn that we have collected data from a minor, we will delete it promptly.</p>
+
+    <h2>9. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated effective date. Your continued use of the Service after changes are posted constitutes your acceptance of the updated policy.</p>
+
+    <h2>10. Contact Us</h2>
+    <p>For questions, data requests, or concerns about this Privacy Policy, contact us at:</p>
+    <p>Email: support@arcadiatrends.online</p>
+</div>
+
+<footer>
+    <div style="margin-bottom:10px;">
+        <a href="{{ B }}/terms">Terms of Service</a>
+        <span style="opacity:0.3;">|</span>
+        <a href="{{ B }}/privacy">Privacy Policy</a>
+        <span style="opacity:0.3;">|</span>
+        <a href="{{ B }}/">Home</a>
+    </div>
+    <div>&copy; 2026 Arcadia Trends &mdash; arcadiatrends.online</div>
+</footer>
+
+</body>
+</html>

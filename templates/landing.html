@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcadia Trends — TikTok Content Sharing</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0a;
+            --surface: #161616;
+            --surface2: #1e1e1e;
+            --border: #2a2a2a;
+            --text: #f0f0f0;
+            --text-muted: #888;
+            --pink: #FE2C55;
+            --pink-glow: rgba(254, 44, 85, 0.15);
+            --cyan: #25F4EE;
+            --cyan-glow: rgba(37, 244, 238, 0.15);
+        }
+        body {
+            font-family: 'Segoe UI', -apple-system, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            background: rgba(10,10,10,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .brand-icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--cyan), var(--pink));
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+        }
+        .brand-tag {
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: var(--pink-glow);
+            color: var(--pink);
+            font-weight: 600;
+        }
+        .topbar-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-left: 16px;
+            transition: color 0.2s;
+        }
+        .topbar-nav a:hover { color: var(--text); }
+
+        .hero {
+            text-align: center;
+            padding: 80px 24px 60px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--cyan), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+        .hero-cta {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, var(--pink), #d62548);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--pink-glow);
+        }
+
+        .features {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px 24px;
+            transition: border-color 0.2s;
+        }
+        .feature-card:hover { border-color: var(--pink); }
+        .feature-icon { font-size: 2rem; margin-bottom: 14px; }
+        .feature-card h3 { font-size: 1rem; margin-bottom: 8px; }
+        .feature-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+
+        .how-it-works {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+            text-align: center;
+        }
+        .how-it-works h2 {
+            font-size: 1.5rem;
+            margin-bottom: 32px;
+            color: var(--text);
+        }
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: left;
+        }
+        .step {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        .step-num {
+            flex-shrink: 0;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: var(--pink-glow);
+            color: var(--pink);
+            font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem;
+        }
+        .step-content h4 { font-size: 0.95rem; margin-bottom: 4px; }
+        .step-content p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+
+        .compliance-section {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+            text-align: center;
+        }
+        .compliance-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+        .compliance-section .subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+        }
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            text-align: left;
+        }
+        .compliance-item {
+            display: flex;
+            gap: 10px;
+            padding: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.85rem;
+        }
+        .compliance-item .check {
+            color: #2ecc71;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .legal-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+        .legal-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .legal-link:hover { border-color: var(--pink); background: var(--pink-glow); }
+
+        footer {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        footer a { color: var(--text-muted); text-decoration: none; margin: 0 12px; }
+        footer a:hover { color: var(--text); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero { padding: 50px 20px 40px; }
+            .compliance-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="brand">
+        <div class="brand-icon">&#9835;</div>
+        <span>Arcadia Trends</span>
+        <span class="brand-tag">TikTok</span>
+    </div>
+    <div class="topbar-nav">
+        <a href="{{ B }}/dashboard">Dashboard</a>
+        <a href="{{ B }}/privacy">Privacy</a>
+        <a href="{{ B }}/terms">Terms</a>
+    </div>
+</div>
+
+<div class="hero">
+    <h1>Share Your Favorite Products on TikTok</h1>
+    <p>Arcadia Trends helps creators share product recommendations, fashion finds, and curated content to TikTok — with full control over privacy, interactions, and disclosure settings.</p>
+    <a href="{{ B }}/dashboard" class="hero-cta">Go to Dashboard</a>
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <div class="feature-icon">&#128247;</div>
+        <h3>Product Sharing</h3>
+        <p>Paste a product link and Arcadia Trends generates a TikTok-ready post with images and captions. Share as a photo carousel, single image, or slideshow video.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">&#127912;</div>
+        <h3>Niche Content</h3>
+        <p>Create themed video content with custom text overlays, atmospheric backgrounds, and audio. Perfect for horror, nostalgia, or any curated niche.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">&#128274;</div>
+        <h3>Privacy First</h3>
+        <p>Every post requires you to choose a privacy level — public, friends only, or private. No defaults. Interaction settings (comments, duets, stitches) are off until you turn them on.</p>
+    </div>
+</div>
+
+<div class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div class="step">
+            <span class="step-num">1</span>
+            <div class="step-content">
+                <h4>Connect Your TikTok Account</h4>
+                <p>Log in with TikTok and authorize Arcadia Trends. You can connect multiple accounts and switch between them from the dashboard.</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">2</span>
+            <div class="step-content">
+                <h4>Create Your Content</h4>
+                <p>Paste a product URL to auto-generate a post, or create custom niche content with overlay text and backgrounds. Edit the caption before posting.</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">3</span>
+            <div class="step-content">
+                <h4>Set Privacy &amp; Interactions</h4>
+                <p>Choose who can view your post (everyone, friends, or only you). Toggle comments, duets, and stitches on or off. Disclose commercial content if applicable.</p>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">4</span>
+            <div class="step-content">
+                <h4>Post to TikTok</h4>
+                <p>Hit post and your content is sent to TikTok. You'll see a confirmation and can check your TikTok inbox for the upload status.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="compliance-section">
+    <h2>TikTok Content Sharing Compliance</h2>
+    <p class="subtitle">Arcadia Trends follows TikTok's Content Sharing Guidelines at every step.</p>
+    <div class="compliance-grid">
+        <div class="compliance-item">
+            <span class="check">&#10003;</span>
+            <span>Creator identity displayed before posting</span>
+        </div>
+        <div class="compliance-item">
+            <span class="check">&#10003;</span>
+            <span>Privacy level selection required (no default)</span>
+        </div>
+        <div class="compliance-item">
+            <span class="check">&#10003;</span>
+            <span>Interaction toggles off by default</span>
+        </div>
+        <div class="compliance-item">
+            <span class="check">&#10003;</span>
+            <span>Commercial content disclosure option</span>
+        </div>
+        <div class="compliance-item">
+            <span class="check">&#10003;</span>
+            <span>Music Usage Confirmation linked</span>
+        </div>
+        <div class="compliance-item">
+            <span class="check">&#10003;</span>
+            <span>Community Guidelines linked</span>
+        </div>
+        <div class="compliance-item">
+            <span class="check">&#10003;</span>
+            <span>Post-upload notification shown</span>
+        </div>
+        <div class="compliance-item">
+            <span class="check">&#10003;</span>
+            <span>Editable captions before sharing</span>
+        </div>
+    </div>
+</div>
+
+<div class="legal-links">
+    <a href="{{ B }}/terms" class="legal-link">
+        <span>&#128220;</span> Terms of Service
+    </a>
+    <a href="{{ B }}/privacy" class="legal-link">
+        <span>&#128274;</span> Privacy Policy
+    </a>
+</div>
+
+<footer>
+    <div style="margin-bottom:10px;">
+        <a href="{{ B }}/terms">Terms of Service</a>
+        <span style="opacity:0.3;">|</span>
+        <a href="{{ B }}/privacy">Privacy Policy</a>
+        <span style="opacity:0.3;">|</span>
+        <a href="{{ B }}/dashboard">Dashboard</a>
+    </div>
+    <div>&copy; 2026 Arcadia Trends &mdash; arcadiatrends.online</div>
+</footer>
+
+</body>
+</html>

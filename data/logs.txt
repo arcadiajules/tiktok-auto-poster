@@ -1,0 +1,160 @@
+[2026-02-08 15:26:55] [TIKTOK WORKER] Started
+[2026-02-08 15:30:49] [TIKTOK WORKER] Processing job cba9a459-8f11-43b0-b601-e9b4421655db attempt=1
+[2026-02-08 15:30:49] [WORKER] Creating single photo post...
+[2026-02-08 15:30:50] [TIKTOK WORKER ERROR] Photo publish init failed: The request parameter type is incorrect (code: invalid_params, logid: 202602082330502A82C73406BD0EB4166A) (retry in ~70s)
+[2026-02-08 15:32:00] [TIKTOK WORKER] Processing job cba9a459-8f11-43b0-b601-e9b4421655db attempt=2
+[2026-02-08 15:32:00] [WORKER] Creating single photo post...
+[2026-02-08 15:32:01] [TIKTOK WORKER ERROR] Photo publish init failed: The request parameter type is incorrect (code: invalid_params, logid: 2026020823320141FBDA8AC98391B44AFC) (retry in ~146s)
+[2026-02-08 15:33:31] [TIKTOK WORKER] Started
+[2026-02-08 15:33:57] [TIKTOK WORKER] Processing job 501e0c98-dde2-4ce2-91c5-58acc1a40a53 attempt=1
+[2026-02-08 15:33:57] [WORKER] Creating single photo post via PULL_FROM_URL...
+[2026-02-08 15:33:57] [TIKTOK WORKER ERROR] Photo publish init failed: The user did not authorize the scope required for completing this request. (code: scope_not_authorized, logid: 202602082333573E4BEF78EA034CA39459) (retry in ~68s)
+[2026-02-08 15:35:05] [TIKTOK WORKER] Processing job 501e0c98-dde2-4ce2-91c5-58acc1a40a53 attempt=2
+[2026-02-08 15:35:05] [WORKER] Creating single photo post via PULL_FROM_URL...
+[2026-02-08 15:35:06] [TIKTOK WORKER ERROR] Photo publish init failed: The user did not authorize the scope required for completing this request. (code: scope_not_authorized, logid: 202602082335052D9F451CFCEA38A26B9F) (retry in ~143s)
+[2026-02-08 15:36:15] [TIKTOK WORKER] Started
+[2026-02-08 15:36:37] [TIKTOK WORKER] Processing job 93a5eb5b-6fa9-4395-9b0e-a7ae5c490ee9 attempt=1
+[2026-02-08 15:36:37] [WORKER] Creating single photo post via PULL_FROM_URL...
+[2026-02-08 15:36:38] [TIKTOK WORKER ERROR] Photo publish init failed: Please review our URL ownership verification rules at https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide/#pull_from_url (code: url_ownership_unverified, logid: 202602082336376CB9EED306483BB5F5C5) (retry in ~80s)
+[2026-02-08 15:37:58] [TIKTOK WORKER] Processing job 93a5eb5b-6fa9-4395-9b0e-a7ae5c490ee9 attempt=2
+[2026-02-08 15:37:58] [WORKER] Creating single photo post via PULL_FROM_URL...
+[2026-02-08 15:37:58] [TIKTOK WORKER ERROR] Photo publish init failed: Please review our URL ownership verification rules at https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide/#pull_from_url (code: url_ownership_unverified, logid: 202602082337580A8650148EFBA1B37CCB) (retry in ~133s)
+[2026-02-08 15:41:00] [TIKTOK WORKER] Started
+[2026-02-08 15:41:20] [TIKTOK WORKER] Processing job a6be47dd-82cc-44e2-8b48-e38b764584a4 attempt=1
+[2026-02-08 15:41:20] [WORKER] Creating slideshow video from 1 images (format=single)...
+[2026-02-08 15:41:21] [TIKTOK WORKER ERROR] Video publish init failed: Invalid media_type or post_mode (code: invalid_params) (retry in ~87s)
+[2026-02-08 15:42:48] [TIKTOK WORKER] Processing job a6be47dd-82cc-44e2-8b48-e38b764584a4 attempt=2
+[2026-02-08 15:42:48] [WORKER] Creating slideshow video from 1 images (format=single)...
+[2026-02-08 15:42:49] [TIKTOK WORKER ERROR] Video publish init failed: Invalid media_type or post_mode (code: invalid_params) (retry in ~136s)
+[2026-02-08 15:44:11] [TIKTOK WORKER] Started
+[2026-02-08 15:44:31] [TIKTOK WORKER] Processing job 2235df1c-859c-4823-bec1-29daa4e2afa0 attempt=1
+[2026-02-08 15:44:31] [WORKER] Creating slideshow video from 1 images (format=single)...
+[2026-02-08 15:44:32] [TIKTOK WORKER ERROR] Video inbox init failed: The chunk size is invalid (code: invalid_params, logid: 202602082344321890C113D4C96EA3CAA5) (retry in ~78s)
+[2026-02-08 15:45:50] [TIKTOK WORKER] Processing job 2235df1c-859c-4823-bec1-29daa4e2afa0 attempt=2
+[2026-02-08 15:45:50] [WORKER] Creating slideshow video from 1 images (format=single)...
+[2026-02-08 15:45:51] [TIKTOK WORKER ERROR] Video inbox init failed: The chunk size is invalid (code: invalid_params, logid: 202602082345517ED8DD81DCBE59C903D9) (retry in ~136s)
+[2026-02-08 15:46:27] [TIKTOK WORKER] Started
+[2026-02-08 15:46:47] [TIKTOK WORKER] Processing job d4a55708-8571-40dc-b81b-01c9625c6b35 attempt=1
+[2026-02-08 15:46:47] [WORKER] Creating slideshow video from 1 images (format=single)...
+[2026-02-08 15:48:22] [WORKER] Publish polling issue: Publish did not complete within 90s (last status: {'status': 'SEND_TO_USER_INBOX'}) (publish_id=v_inbox_file~v2.7604644580176611341)
+[2026-02-08 15:48:22] [TIKTOK WORKER] Posted job d4a55708-8571-40dc-b81b-01c9625c6b35 post_id=v_inbox_file~v2.7604644580176611341
+[2026-02-08 15:51:04] [TIKTOK WORKER] Processing job 8042f885-54d7-4ed1-b489-d53dc1e31875 attempt=1
+[2026-02-08 15:51:04] [WORKER] Cooldown active: sleeping 438s before next post
+[2026-02-08 15:58:22] [TIKTOK WORKER ERROR] 'str' object has no attribute 'get' (retry in ~86s)
+[2026-02-08 15:59:48] [TIKTOK WORKER] Processing job 8042f885-54d7-4ed1-b489-d53dc1e31875 attempt=2
+[2026-02-08 15:59:48] [TIKTOK WORKER ERROR] 'str' object has no attribute 'get' (retry in ~132s)
+[2026-02-08 16:02:00] [TIKTOK WORKER] Processing job 8042f885-54d7-4ed1-b489-d53dc1e31875 attempt=3
+[2026-02-08 16:02:00] [TIKTOK WORKER] Job 8042f885-54d7-4ed1-b489-d53dc1e31875 dropped after 3 attempts. Error: 'str' object has no attribute 'get'
+[2026-02-08 16:27:47] [TIKTOK WORKER] Started
+[2026-02-08 16:29:07] [TIKTOK WORKER] Started
+[2026-02-08 16:29:55] [TIKTOK WORKER] Processing job 996f0dd7-3ce7-466a-9117-34275cd1a9d1 attempt=1
+[2026-02-08 16:29:55] [TIKTOK WORKER ERROR] 'str' object has no attribute 'get' (retry in ~82s)
+[2026-02-08 16:31:18] [TIKTOK WORKER] Processing job 996f0dd7-3ce7-466a-9117-34275cd1a9d1 attempt=2
+[2026-02-08 16:31:18] [TIKTOK WORKER ERROR] 'str' object has no attribute 'get' (retry in ~124s)
+[2026-02-08 16:32:22] [TIKTOK WORKER] Started
+[2026-02-08 16:33:18] [TIKTOK WORKER] Processing job 1675b3ae-403f-4f30-b2bb-02c6236e07a9 attempt=1
+[2026-02-08 16:33:18] [WORKER] Creating slideshow video from 1 images (format=single)...
+[2026-02-08 16:33:27] [TIKTOK WORKER] Posted job 1675b3ae-403f-4f30-b2bb-02c6236e07a9 post_id=v_inbox_file~v2.7604656701450536973
+[2026-02-08 17:11:50] [TIKTOK WORKER] Processing job fc1af426-c097-4093-b3e6-d2563f049b47 attempt=1
+[2026-02-08 17:11:50] [WORKER] Creating slideshow video from 1 images (format=single)...
+[2026-02-08 17:11:59] [TIKTOK WORKER] Posted job fc1af426-c097-4093-b3e6-d2563f049b47 post_id=v_inbox_file~v2.7604666620577335309
+[2026-02-08 19:27:28] [TIKTOK WORKER] Started
+[2026-02-09 12:26:32] [TIKTOK WORKER] Started
+[2026-02-12 12:46:33] [TIKTOK WORKER] Started
+[2026-02-12 12:49:16] [TIKTOK WORKER] Started
+[2026-02-12 13:02:45] [TIKTOK WORKER] Started
+[2026-02-20 21:38:43] [TIKTOK WORKER:arcadia] Started
+[2026-02-20 21:38:43] [TIKTOK WORKER:nostalgia] Started
+[2026-02-20 21:38:43] [TIKTOK WORKER:horror] Started
+[2026-03-11 13:47:22] [TIKTOK WORKER:arcadia] Started
+[2026-03-11 13:47:22] [TIKTOK WORKER:horror] Started
+[2026-03-11 13:47:22] [TIKTOK WORKER:nostalgia] Started
+[2026-03-11 13:47:56] [TIKTOK WORKER:arcadia] Processing job a48f7f16-568d-406e-83bc-0dd921a47c86 attempt=1
+[2026-03-11 13:47:56] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 13:47:57] [TIKTOK WORKER:arcadia ERROR] Video publish init failed: Invalid media_type or post_mode (code: invalid_params, logid: 20260311204757317466C93BDA5019EDF1) (retry in ~71s)
+[2026-03-11 13:49:09] [TIKTOK WORKER:arcadia] Processing job a48f7f16-568d-406e-83bc-0dd921a47c86 attempt=2
+[2026-03-11 13:49:09] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 13:49:11] [TIKTOK WORKER:arcadia ERROR] Video publish init failed: Invalid media_type or post_mode (code: invalid_params, logid: 202603112049103BF8F34287282F1E5E2C) (retry in ~123s)
+[2026-03-11 13:50:35] [TIKTOK WORKER:arcadia] Started
+[2026-03-11 13:50:35] [TIKTOK WORKER:horror] Started
+d
+[2026-03-11 13:50:55] [TIKTOK WORKER:arcadia] Processing job a48f7f16-568d-406e-83bc-0dd921a47c86 attempt=3
+[2026-03-11 13:50:55] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 13:50:57] [TIKTOK WORKER:arcadia] Job a48f7f16-568d-406e-83bc-0dd921a47c86 dropped after 3 attempts. Error: Video publish init failed: Invalid media_type or post_mode (code: invalid_params, logid: 20260311205057C9C0BE9017188E1AFA4D)
+[2026-03-11 13:53:01] [TIKTOK WORKER:nostalgia] Started
+[2026-03-11 13:53:01] [TIKTOK WORKER:horror] Started
+[2026-03-11 13:53:01] [TIKTOK WORKER:arcadia] Processing job 3b1602b2-fe52-48cb-b1d8-ac06435756b7 attempt=1
+[2026-03-11 13:53:01] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 13:53:03] [TIKTOK WORKER:arcadia ERROR] Video publish init failed: Invalid media_type or post_mode (code: invalid_params, logid: 2026031120530342689537306D1F1B5ABB) (retry in ~89s)
+[2026-03-11 13:54:33] [TIKTOK WORKER:arcadia] Processing job 3b1602b2-fe52-48cb-b1d8-ac06435756b7 attempt=2
+[2026-03-11 13:54:33] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 13:54:34] [TIKTOK WORKER:arcadia ERROR] Video publish init failed: Invalid media_type or post_mode (code: invalid_params, logid: 202603112054341B603F2A90A9821C8E9F) (retry in ~137s)
+[2026-03-11 13:56:52] [TIKTOK WORKER:arcadia] Processing job 3b1602b2-fe52-48cb-b1d8-ac06435756b7 attempt=3
+[2026-03-11 13:56:52] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 13:56:54] [TIKTOK WORKER:arcadia] Job 3b1602b2-fe52-48cb-b1d8-ac06435756b7 dropped after 3 attempts. Error: Video publish init failed: Invalid media_type or post_mode (code: invalid_params, logid: 20260311205654BDC9681CB312F80E361A)
+[2026-03-11 16:47:36] [TIKTOK WORKER:arcadia] Processing job 46f42e4b-0f40-427d-9600-1b3df4d54e68 attempt=1
+[2026-03-11 16:47:36] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 16:47:38] [TIKTOK WORKER:arcadia ERROR] Video publish init failed: Invalid media_type or post_mode (code: invalid_params, logid: 202603112347375638A1061B3A7C2659E6) (retry in ~66s)
+[2026-03-11 16:48:44] [TIKTOK WORKER:arcadia] Processing job 46f42e4b-0f40-427d-9600-1b3df4d54e68 attempt=2
+[2026-03-11 16:48:44] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 16:48:45] [TIKTOK WORKER:arcadia ERROR] Video publish init failed: Invalid media_type or post_mode (code: invalid_params, logid: 20260311234845A08014B1B7D1602909DF) (retry in ~136s)
+[2026-03-11 16:51:01] [TIKTOK WORKER:arcadia] Processing job 46f42e4b-0f40-427d-9600-1b3df4d54e68 attempt=3
+[2026-03-11 16:51:01] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 16:51:03] [TIKTOK WORKER:arcadia] Job 46f42e4b-0f40-427d-9600-1b3df4d54e68 dropped after 3 attempts. Error: Video publish init failed: Invalid media_type or post_mode (code: invalid_params, logid: 20260311235103F4590A91CFF6B32A08A2)
+[2026-03-11 17:32:32] [TIKTOK WORKER:arcadia] Started
+[2026-03-11 17:32:32] [TIKTOK WORKER:nostalgia] Started
+[2026-03-11 17:32:32] [TIKTOK WORKER:horror] Started
+[2026-03-11 17:32:32] [TIKTOK WORKER:arcadia] Processing job a48f7f16-568d-406e-83bc-0dd921a47c86 attempt=1
+[2026-03-11 17:32:32] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 17:34:07] [WORKER] Publish polling issue: Publish did not complete within 90s (last status: {'status': 'PROCESSING_UPLOAD', 'uploaded_bytes': 54285}) (publish_id=v_inbox_file~v2.7616160307328763918)
+[2026-03-11 17:34:07] [TIKTOK WORKER:arcadia] Posted job a48f7f16-568d-406e-83bc-0dd921a47c86 post_id=v_inbox_file~v2.7616160307328763918
+[2026-03-11 17:35:33] [TIKTOK WORKER:arcadia] Processing job 3b1602b2-fe52-48cb-b1d8-ac06435756b7 attempt=1
+[2026-03-11 17:35:33] [WORKER] Cooldown active: sleeping 514s before next post
+[2026-03-11 17:44:07] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 17:45:43] [WORKER] Publish polling issue: Publish did not complete within 90s (last status: {'status': 'PROCESSING_UPLOAD', 'uploaded_bytes': 137121}) (publish_id=v_inbox_file~v2.7616162785692796942)
+[2026-03-11 17:45:43] [TIKTOK WORKER:arcadia] Posted job 3b1602b2-fe52-48cb-b1d8-ac06435756b7 post_id=v_inbox_file~v2.7616162785692796942
+[2026-03-11 17:45:43] [TIKTOK WORKER:arcadia] Processing job 46f42e4b-0f40-427d-9600-1b3df4d54e68 attempt=1
+[2026-03-11 17:45:43] [WORKER] Cooldown active: sleeping 600s before next post
+[2026-03-11 17:52:11] [TIKTOK WORKER:nostalgia] Started
+[2026-03-11 17:52:11] [TIKTOK WORKER:horror] Started
+[2026-03-11 17:52:11] [TIKTOK WORKER:arcadia] Processing job 46f42e4b-0f40-427d-9600-1b3df4d54e68 attempt=2
+[2026-03-11 17:52:11] [WORKER] Cooldown active: sleeping 212s before next post
+[2026-03-11 17:55:43] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 17:57:18] [WORKER] Publish polling issue: Publish did not complete within 90s (last status: {'status': 'PROCESSING_UPLOAD', 'uploaded_bytes': 222457}) (publish_id=v_inbox_file~v2.7616166049393887246)
+[2026-03-11 17:57:18] [TIKTOK WORKER:arcadia] Posted job 46f42e4b-0f40-427d-9600-1b3df4d54e68 post_id=v_inbox_file~v2.7616166049393887246
+[2026-03-11 18:09:19] [TIKTOK WORKER:arcadia] Started
+[2026-03-11 18:09:19] [TIKTOK WORKER:nostalgia] Started
+[2026-03-11 18:09:19] [TIKTOK WORKER:horror] Started
+[2026-03-11 18:10:08] [TIKTOK WORKER:arcadia] Started
+[2026-03-11 18:10:08] [TIKTOK WORKER:horror] Started
+[2026-03-11 18:10:08] [TIKTOK WORKER:nostalgia] Started
+[2026-03-11 19:05:38] [TIKTOK WORKER:arcadia] Processing job 05c29e73-6662-4578-b8dd-9cf7238e14c0 attempt=1
+[2026-03-11 19:05:38] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 19:05:39] [TIKTOK WORKER:arcadia] Processing job 05c29e73-6662-4578-b8dd-9cf7238e14c0 attempt=2
+[2026-03-11 19:05:39] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 19:05:40] [TIKTOK WORKER:arcadia ERROR] Video direct post init failed: Please review our integration guidelines at https://developers.tiktok.com/doc/content-sharing-guidelines/ (code: unaudited_client_can_only_post_to_private_accounts, logid: 20260312020540D7490035E1079231A7C4) (retry in ~144s)
+[2026-03-11 19:07:09] [TIKTOK WORKER:arcadia ERROR] HTTPSConnectionPool(host='open.tiktokapis.com', port=443): Read timed out. (read timeout=15) (retry in ~130s)
+[2026-03-11 19:09:19] [TIKTOK WORKER:arcadia] Processing job 05c29e73-6662-4578-b8dd-9cf7238e14c0 attempt=3
+[2026-03-11 19:09:19] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 19:09:19] [TIKTOK WORKER:arcadia] Processing job 05c29e73-6662-4578-b8dd-9cf7238e14c0 attempt=4
+[2026-03-11 19:09:19] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 19:09:20] [TIKTOK WORKER:arcadia] Job 05c29e73-6662-4578-b8dd-9cf7238e14c0 dropped after 4 attempts. Error: Video direct post init failed: Please review our integration guidelines at https://developers.tiktok.com/doc/content-sharing-guidelines/ (code: unaudited_client_can_only_post_to_private_accounts, logid: 20260312020920595B5251EA6A4F1E0F2A)
+[2026-03-11 19:10:57] [WORKER] Publish polling issue: Publish did not complete within 90s (last status: {'status': 'PROCESSING_UPLOAD', 'uploaded_bytes': 197906}) (publish_id=v_inbox_file~v2.7616185182571235342)
+[2026-03-11 19:10:57] [TIKTOK WORKER:arcadia] Posted job 05c29e73-6662-4578-b8dd-9cf7238e14c0 post_id=v_inbox_file~v2.7616185182571235342
+[2026-03-11 20:35:38] [TIKTOK WORKER:arcadia] Processing job 6e2c2f38-21da-4d7c-854f-ace2959cd51a attempt=1
+[2026-03-11 20:35:38] [TIKTOK WORKER:arcadia] Processing job 6e2c2f38-21da-4d7c-854f-ace2959cd51a attempt=1
+[2026-03-11 20:35:38] [TIKTOK WORKER:arcadia ERROR] [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\maisy\\Documents\\pinterest_automation\\tiktok_web\\tiktok_web\\data\\queue_arcadia.json.tmp' -> 'C:\\Users\\maisy\\Documents\\pinterest_automation\\tiktok_web\\tiktok_web\\data\\queue_arcadia.json' (retry in ~73s)
+[2026-03-11 20:35:39] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 20:36:51] [TIKTOK WORKER:arcadia] Processing job 6e2c2f38-21da-4d7c-854f-ace2959cd51a attempt=1
+[2026-03-11 20:36:51] [WORKER] Creating slideshow video from 1 images (format=video)...
+[2026-03-11 20:36:52] [TIKTOK WORKER:arcadia ERROR] Video direct post init failed: Please review our integration guidelines at https://developers.tiktok.com/doc/content-sharing-guidelines/ (code: unaudited_client_can_only_post_to_private_accounts, logid: 20260312033652FDBB241CA8D6614BA040) (retry in ~85s)
+[2026-03-11 20:37:20] [WORKER] Publish polling issue: Publish did not complete within 90s (last status: {'status': 'PROCESSING_UPLOAD', 'uploaded_bytes': 48759}) (publish_id=v_inbox_file~v2.7616207171811133453)
+[2026-03-11 20:37:20] [TIKTOK WORKER:arcadia] Posted job 6e2c2f38-21da-4d7c-854f-ace2959cd51a post_id=v_inbox_file~v2.7616207171811133453
+[2026-03-12 17:39:42] [TIKTOK WORKER:arcadia] Started
+[2026-03-12 17:39:42] [TIKTOK WORKER:nostalgia] Started
+[2026-03-12 17:39:42] [TIKTOK WORKER:horror] Started
+[2026-03-12 18:32:16] [TIKTOK WORKER:arcadia] Started
+[2026-03-12 18:32:16] [TIKTOK WORKER:nostalgia] Started
+[2026-03-12 18:32:16] [TIKTOK WORKER:horror] Started
+[2026-03-18 18:46:05] [TIKTOK WORKER:nostalgia] Started
+[2026-03-18 18:46:05] [TIKTOK WORKER:horror] Started

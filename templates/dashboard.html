@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Dashboard — {{ account_display | default('Arcadia Trends') }}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0a0a;
+            --surface: #161616;
+            --surface2: #1e1e1e;
+            --border: #2a2a2a;
+            --text: #f0f0f0;
+            --text-muted: #888;
+            --pink: #FE2C55;
+            --pink-glow: rgba(254, 44, 85, 0.15);
+            --cyan: #25F4EE;
+            --cyan-glow: rgba(37, 244, 238, 0.15);
+            --green: #2ecc71;
+            --red: #e74c3c;
+            --yellow: #f39c12;
+            /* Account accent — overridden by JS per niche */
+            --accent: #FE2C55;
+            --accent-glow: rgba(254, 44, 85, 0.15);
+            --accent-secondary: #25F4EE;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ── Topbar ── */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            background: rgba(10,10,10,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--cyan), var(--pink));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .brand-tag {
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: var(--pink-glow);
+            color: var(--pink);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── Account Tabs Bar ── */
+        .account-tabs-bar {
+            display: flex;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 49px;
+            z-index: 99;
+        }
+        .account-tab {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            position: relative;
+        }
+        .account-tab:hover { background: var(--surface2); color: var(--text); }
+        .account-tab.active {
+            color: var(--text);
+            border-bottom-color: var(--accent);
+            background: var(--accent-glow);
+        }
+        .account-tab .auth-dot {
+            width: 9px; height: 9px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .account-tab .auth-dot.connected { background: var(--green); box-shadow: 0 0 6px rgba(46, 204, 113, 0.4); }
+        .account-tab .auth-dot.disconnected { background: var(--red); }
+        .account-tab .niche-tag {
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .niche-tag.fashion { background: rgba(254, 44, 85, 0.15); color: #FE2C55; }
+        .niche-tag.horror { background: rgba(255, 51, 51, 0.15); color: #FF3333; }
+        .niche-tag.nostalgia { background: rgba(255, 179, 71, 0.15); color: #FFB347; }
+
+        .topbar-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-left: 16px;
+            transition: color 0.2s;
+        }
+        .topbar-nav a:hover { color: var(--text); }
+
+        /* ── Main Content ── */
+        .main { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+
+        .dash-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .dash-header h1 {
+            font-size: 1.75rem;
+            background: linear-gradient(135deg, var(--accent-secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .dash-header p { color: var(--text-muted); margin-top: 6px; font-size: 0.9rem; }
+
+        /* ── Connect Prompt ── */
+        .connect-box {
+            text-align: center;
+            padding: 48px 24px;
+            border: 2px dashed var(--border);
+            border-radius: 16px;
+            margin: 40px 0;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .connect-box h2 { font-size: 1.3rem; margin-bottom: 8px; }
+        .connect-box .connect-target {
+            font-size: 1.1rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .connect-box p { color: var(--text-muted); margin-bottom: 12px; font-size: 0.9rem; }
+        .connect-box .connect-instructions {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 20px 0 24px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            text-align: left;
+        }
+        .connect-box .connect-instructions strong { color: var(--text); }
+        .connect-box .connect-instructions .step {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .connect-box .connect-instructions .step:last-child { margin-bottom: 0; }
+        .connect-box .connect-instructions .step-num {
+            flex-shrink: 0;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            background: var(--accent-glow);
+            color: var(--accent);
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-connect {
+            display: inline-block;
+            padding: 14px 36px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn-connect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--accent-glow);
+        }
+
+        .no-key-msg {
+            text-align: center;
+            padding: 40px;
+            color: var(--yellow);
+            background: rgba(243, 156, 18, 0.08);
+            border: 1px solid rgba(243, 156, 18, 0.2);
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+
+        /* ── Status Cards ── */
+        .status-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .status-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+        }
+        .status-card .label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .status-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .status-card .value.green { color: var(--green); }
+        .status-card .value.pink { color: var(--pink); }
+        .status-card .value.cyan { color: var(--cyan); }
+        .status-card .value.yellow { color: var(--yellow); }
+        .status-card .sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+
+        /* ── Tabs ── */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        .tab-btn {
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+        .tab-btn:hover { color: var(--text); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* ── Panels ── */
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        .panel h3 {
+            font-size: 1rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ── Form Elements ── */
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        input[type="text"], input[type="url"], textarea, select {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--pink);
+        }
+        textarea { resize: vertical; min-height: 80px; }
+
+        /* ── Compliance UI ── */
+        .creator-info-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+        }
+        .creator-info-bar .creator-avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cyan), var(--pink));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; color: #fff; font-weight: 700;
+        }
+        .creator-info-bar .creator-name { font-weight: 600; }
+        .creator-info-bar .creator-handle { color: var(--text-muted); font-size: 0.8rem; }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+        .toggle-row label { color: var(--text); font-weight: 500; margin-bottom: 0; font-size: 0.85rem; }
+        .toggle-switch {
+            position: relative;
+            width: 40px; height: 22px;
+            display: inline-block;
+        }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: #444; border-radius: 22px; cursor: pointer;
+            transition: 0.2s;
+        }
+        .toggle-slider:before {
+            content: "";
+            position: absolute; width: 16px; height: 16px;
+            left: 3px; bottom: 3px;
+            background: #fff; border-radius: 50%;
+            transition: 0.2s;
+        }
+        .toggle-switch input:checked + .toggle-slider { background: var(--green); }
+        .toggle-switch input:checked + .toggle-slider:before { transform: translateX(18px); }
+
+        .legal-notice {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            padding: 10px 14px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        .legal-notice a { color: var(--cyan); text-decoration: underline; }
+
+        .commercial-disclosure {
+            padding: 12px 14px;
+            background: rgba(243, 156, 18, 0.06);
+            border: 1px solid rgba(243, 156, 18, 0.2);
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        .commercial-disclosure .cd-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 4px;
+        }
+        .commercial-disclosure .cd-header label { font-weight: 600; font-size: 0.85rem; color: var(--text); margin-bottom: 0; }
+        .commercial-disclosure .cd-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.4; }
+
+        .post-success-banner {
+            padding: 16px;
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.25);
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 12px;
+            display: none;
+        }
+        .post-success-banner .check-icon { font-size: 1.4rem; margin-bottom: 4px; }
+        .post-success-banner .msg { font-size: 0.9rem; font-weight: 600; color: var(--green); }
+        .post-success-banner .sub-msg { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pink), #d62548);
+            color: #fff;
+        }
+        .btn-primary:hover { box-shadow: 0 4px 16px rgba(254, 44, 85, 0.3); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+
+        /* ── Format Selector ── */
+        .format-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .format-option {
+            flex: 1;
+            padding: 12px;
+            background: var(--surface2);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .format-option:hover { border-color: var(--text-muted); }
+        .format-option.selected { border-color: var(--pink); background: var(--pink-glow); }
+        .format-option .icon { font-size: 1.5rem; margin-bottom: 4px; }
+        .format-option .name { font-size: 0.8rem; font-weight: 600; }
+        .format-option .desc { font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; }
+
+        /* ── Preview Card ── */
+        .preview-card {
+            display: none;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .preview-card.visible { display: block; }
+        .preview-top { display: flex; gap: 14px; }
+        .preview-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: var(--border);
+        }
+        .preview-info { flex: 1; }
+        .preview-info .title { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+        .preview-info .meta { font-size: 0.75rem; color: var(--text-muted); }
+        .preview-info .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+        .badge-amazon { background: #ff990020; color: #ff9900; }
+        .badge-generic { background: var(--cyan-glow); color: var(--cyan); }
+
+        .caption-preview {
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: 8px;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            color: var(--text-muted);
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        /* ── Activity List ── */
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .activity-item:last-child { border-bottom: none; }
+        .activity-thumb {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 6px;
+            background: var(--border);
+        }
+        .activity-info { flex: 1; }
+        .activity-info .title { font-size: 0.85rem; font-weight: 600; }
+        .activity-info .meta { font-size: 0.7rem; color: var(--text-muted); }
+        .activity-status {
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .status-posted { background: rgba(46, 204, 113, 0.15); color: var(--green); }
+        .status-queued { background: var(--cyan-glow); color: var(--cyan); }
+        .status-processing { background: rgba(243, 156, 18, 0.15); color: var(--yellow); }
+        .status-dropped { background: rgba(231, 76, 60, 0.15); color: var(--red); }
+
+        /* ── Result Alert ── */
+        .result-alert {
+            display: none;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .result-alert.success {
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            color: var(--green);
+        }
+        .result-alert.error {
+            background: rgba(231, 76, 60, 0.1);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            color: var(--red);
+        }
+
+        /* ── Loading Spinner ── */
+        .spinner {
+            display: inline-block;
+            width: 16px; height: 16px;
+            border: 2px solid var(--border);
+            border-top-color: var(--pink);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Auto Worker ── */
+        .aw-status-banner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .aw-status-banner.stopped {
+            background: rgba(136, 136, 136, 0.08);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+        .aw-status-banner.running {
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            color: var(--green);
+        }
+        .pulse-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        .pulse-dot.off { background: var(--text-muted); animation: none; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        .aw-countdown {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .aw-countdown .label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .aw-countdown .timer {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Consolas', 'Courier New', monospace;
+            background: linear-gradient(135deg, var(--accent-secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .aw-countdown .sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .aw-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .aw-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+        .aw-card:hover { border-color: var(--pink); }
+        .aw-card.empty {
+            border: 2px dashed var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 220px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .aw-card-img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            background: var(--border);
+        }
+        .aw-card-body {
+            padding: 12px;
+        }
+        .aw-card-body .title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .aw-card-body .caption {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        .aw-card-body .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .aw-card-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            background: var(--pink-glow);
+            color: var(--pink);
+        }
+        .aw-card-timer {
+            font-size: 0.7rem;
+            font-family: 'Consolas', monospace;
+            color: var(--cyan);
+        }
+
+        .aw-settings {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .aw-settings .form-group { margin-bottom: 0; }
+
+        .aw-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .aw-cat-chip {
+            padding: 4px 12px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+        .aw-cat-chip:hover { border-color: var(--text-muted); }
+        .aw-cat-chip.selected {
+            border-color: var(--pink);
+            background: var(--pink-glow);
+            color: var(--pink);
+        }
+
+        .aw-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .btn-run {
+            padding: 10px 28px;
+            background: linear-gradient(135deg, var(--green), #27ae60);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-run:hover { box-shadow: 0 4px 16px rgba(46, 204, 113, 0.3); }
+        .btn-run:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-stop {
+            padding: 10px 28px;
+            background: transparent;
+            border: 1px solid var(--red);
+            color: var(--red);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-stop:hover { background: rgba(231, 76, 60, 0.1); }
+
+        .aw-log {
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 0.75rem;
+            font-family: 'Consolas', monospace;
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 12px;
+        }
+        .aw-log-entry {
+            padding: 3px 0;
+            border-bottom: 1px solid rgba(42,42,42,0.5);
+            color: var(--text-muted);
+        }
+        .aw-log-entry .ts {
+            color: var(--cyan);
+            margin-right: 8px;
+        }
+
+        /* ── Niche Content Message ── */
+        .niche-msg {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .niche-msg .niche-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+        .niche-msg .niche-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .niche-msg a {
+            color: var(--pink);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .niche-msg a:hover { text-decoration: underline; }
+
+        /* ── Niche Info Badge ── */
+        .niche-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: var(--cyan-glow);
+            color: var(--cyan);
+        }
+
+        /* ── Add Account Tab ── */
+        .account-tab-add {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .account-tab-add:hover { background: var(--surface2); color: var(--accent); }
+
+        /* ── Modal ── */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            width: 100%;
+            max-width: 440px;
+            margin: 20px;
+        }
+        .modal h2 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        .modal .form-group { margin-bottom: 14px; }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .modal-actions .btn { flex: 1; text-align: center; }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .status-row { grid-template-columns: 1fr 1fr; }
+            .format-selector { flex-wrap: wrap; }
+            .format-option { flex: 1 1 calc(50% - 4px); }
+            .preview-top { flex-direction: column; }
+            .topbar { padding: 10px 16px; flex-wrap: wrap; gap: 8px; }
+            .main { padding: 20px 16px; }
+            .aw-cards { grid-template-columns: 1fr; }
+            .aw-settings { grid-template-columns: 1fr; }
+            .aw-countdown .timer { font-size: 1.8rem; }
+            .account-tabs-bar { flex-wrap: nowrap; overflow-x: auto; }
+            .account-tab { padding: 12px 14px; font-size: 0.8rem; white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+    <div class="brand">
+        <div class="brand-icon">&#9835;</div>
+        <span>Arcadia Trends</span>
+        <span class="brand-tag">TikTok</span>
+    </div>
+    <div class="topbar-nav">
+        <a href="{{ B }}/">Home</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+    </div>
+</div>
+
+<!-- Account Tabs Bar -->
+<div class="account-tabs-bar" id="accountTabsBar">
+    <!-- Populated by JS -->
+</div>
+
+<div class="main">
+    <div class="dash-header">
+        <h1 id="dashTitle">TikTok Content Automation</h1>
+        <p id="dashSubtitle">Paste product links, generate posts, and automate your TikTok content pipeline</p>
+    </div>
+
+    <!-- Legal Links — always visible -->
+    <div style="
+        display:flex;
+        justify-content:center;
+        gap:16px;
+        margin-bottom:32px;
+        flex-wrap:wrap;
+    ">
+        <a href="/terms" style="
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            padding:12px 28px;
+            background:var(--surface);
+            border:1px solid var(--border);
+            border-radius:10px;
+            color:var(--text);
+            text-decoration:none;
+            font-size:0.9rem;
+            font-weight:600;
+            transition:border-color 0.2s, background 0.2s;
+        " onmouseover="this.style.borderColor='var(--pink)';this.style.background='var(--pink-glow)'" onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--surface)'">
+            <span style="font-size:1.1rem;">&#128220;</span> Terms of Service
+        </a>
+        <a href="/privacy" style="
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            padding:12px 28px;
+            background:var(--surface);
+            border:1px solid var(--border);
+            border-radius:10px;
+            color:var(--text);
+            text-decoration:none;
+            font-size:0.9rem;
+            font-weight:600;
+            transition:border-color 0.2s, background 0.2s;
+        " onmouseover="this.style.borderColor='var(--cyan)';this.style.background='var(--cyan-glow)'" onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--surface)'">
+            <span style="font-size:1.1rem;">&#128274;</span> Privacy Policy
+        </a>
+    </div>
+
+    {% if not has_client_key %}
+    <!-- No API Key configured -->
+    <div class="no-key-msg">
+        <h3>TikTok API Not Configured</h3>
+        <p style="margin-top:8px;">Set <code>TIKTOK_CLIENT_KEY</code> and <code>TIKTOK_CLIENT_SECRET</code> in TIKTOK_SECRETS.ps1 to get started.</p>
+    </div>
+
+    {% elif not authenticated %}
+    <!-- Connect Prompt (account-aware) -->
+    <div class="connect-box" id="connectBox">
+        <h2>Connect TikTok</h2>
+        <div class="connect-target" id="connectTarget">@{{ tiktok_username | default(current_account | default('arcadia')) }}</div>
+        <p>Link this account to start posting content automatically.</p>
+        <div class="connect-instructions">
+            <div class="step">
+                <span class="step-num">1</span>
+                <span>Open <strong>tiktok.com</strong> in another tab and <strong>log into the correct account</strong> (<span id="connectUsernameHint">@{{ tiktok_username | default(current_account | default('arcadia')) }}</span>)</span>
+            </div>
+            <div class="step">
+                <span class="step-num">2</span>
+                <span>Come back here and click <strong>Connect</strong> below</span>
+            </div>
+            <div class="step">
+                <span class="step-num">3</span>
+                <span>Authorize the app when TikTok asks for permission</span>
+            </div>
+        </div>
+        <a href="{{ B }}/login?account={{ current_account | default('arcadia') }}" class="btn-connect" id="connectLink">Connect @{{ tiktok_username | default(current_account | default('arcadia')) }}</a>
+    </div>
+
+    {% else %}
+    <!-- Connected Dashboard -->
+
+    <!-- Status Cards -->
+    <div class="status-row" id="statusRow">
+        <div class="status-card">
+            <div class="label">Connection</div>
+            <div class="value green" id="connValue">Connected</div>
+            <div class="sub" id="connSub">Token: {{ token_hours_remaining }}h remaining</div>
+        </div>
+        <div class="status-card">
+            <div class="label">Posts Today</div>
+            <div class="value cyan" id="postsTodayValue">{{ posts_today }}</div>
+            <div class="sub" id="postsTodaySub">Limit: {{ daily_limit }}/day</div>
+        </div>
+        <div class="status-card">
+            <div class="label">Queue</div>
+            <div class="value pink" id="queueValue">{{ queued }}</div>
+            <div class="sub" id="queueSub">{{ processing }} processing, {{ posted }} posted</div>
+        </div>
+        <div class="status-card">
+            <div class="label">Worker</div>
+            <div class="value green" id="workerStatus">Active</div>
+            <div class="sub" id="workerSub">Monitoring queue</div>
+        </div>
+    </div>
+
+    <!-- Tabs (niche-aware: Add Link only for fashion) -->
+    <div class="tabs" id="contentTabs">
+        {% if account_niche | default('fashion') == 'fashion' %}
+        <button class="tab-btn active" onclick="switchTab('add')" data-tab="add">Add Link</button>
+        {% endif %}
+        <button class="tab-btn" onclick="switchTab('create')" data-tab="create">Create Post</button>
+        <button class="tab-btn {% if account_niche | default('fashion') != 'fashion' %}active{% endif %}" onclick="switchTab('activity')" data-tab="activity">Activity</button>
+        <button class="tab-btn" onclick="switchTab('queue')" data-tab="queue">Queue</button>
+        <button class="tab-btn" onclick="switchTab('autoworker')" data-tab="autoworker">Auto Worker</button>
+    </div>
+
+    <!-- Tab: Add Link (fashion only) -->
+    <div class="tab-content {% if account_niche | default('fashion') == 'fashion' %}active{% endif %}" id="tab-add" {% if account_niche | default('fashion') != 'fashion' %}style="display:none;"{% endif %}>
+        <!-- Niche message (hidden for fashion) -->
+        <div class="niche-msg" id="nicheLinkMsg" style="display:none;">
+            <div class="niche-icon">&#127912;</div>
+            <div class="niche-label" id="nicheLinkLabel">Niche Account</div>
+            <p>This account uses auto-generated niche content. Use the <a href="#" onclick="switchTab('autoworker'); return false;">Auto Worker tab</a> to manage posts.</p>
+        </div>
+
+        <!-- Fashion add-link form -->
+        <div id="fashionLinkForm">
+            <div id="ingestResult" class="result-alert"></div>
+
+            <div class="panel">
+                <h3>Post a Product to TikTok</h3>
+
+                <!-- Creator Info (Content Sharing Guidelines: show who is posting) -->
+                <div class="creator-info-bar" id="creatorInfoBar">
+                    <div class="creator-avatar" id="creatorAvatar">A</div>
+                    <div>
+                        <div class="creator-name" id="creatorNickname">—</div>
+                        <div class="creator-handle" id="creatorHandle">Not connected</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Product URL</label>
+                    <input type="url" id="linkUrl" placeholder="Paste an Amazon, Etsy, or any product URL..." oninput="debouncePreview()">
+                </div>
+
+                <!-- Preview Card -->
+                <div class="preview-card" id="previewCard">
+                    <div class="preview-top">
+                        <img class="preview-img" id="previewImg" src="" alt="">
+                        <div class="preview-info">
+                            <div class="title" id="previewTitle">—</div>
+                            <div class="meta" id="previewMeta">—</div>
+                            <span class="badge" id="previewBadge">—</span>
+                        </div>
+                    </div>
+                    <div class="caption-preview" id="previewCaption">Caption will appear here...</div>
+                </div>
+
+                <!-- Format Selector -->
+                <label style="font-size:0.8rem;color:var(--text-muted);font-weight:600;margin-bottom:8px;display:block;">Post Format</label>
+                <div class="format-selector">
+                    <div class="format-option selected" onclick="selectFormat('carousel', this)">
+                        <div class="icon">&#128247;</div>
+                        <div class="name">Carousel</div>
+                        <div class="desc">Multiple photos</div>
+                    </div>
+                    <div class="format-option" onclick="selectFormat('single', this)">
+                        <div class="icon">&#128248;</div>
+                        <div class="name">Single Photo</div>
+                        <div class="desc">One image</div>
+                    </div>
+                    <div class="format-option" onclick="selectFormat('video', this)">
+                        <div class="icon">&#127916;</div>
+                        <div class="name">Slideshow</div>
+                        <div class="desc">Auto video</div>
+                    </div>
+                </div>
+
+                <!-- Caption (editable — Content Sharing Guidelines requirement) -->
+                <div class="form-group">
+                    <label>Caption / Description</label>
+                    <textarea id="customCaption" rows="3" placeholder="Write your caption (or auto-generated after preview)..."></textarea>
+                </div>
+
+                <!-- Privacy Level (Content Sharing Guidelines: no default, user must choose) -->
+                <div class="form-group">
+                    <label>Who can view this video</label>
+                    <select id="privacyLevel">
+                        <option value="" disabled selected>Select visibility...</option>
+                        <option value="PUBLIC_TO_EVERYONE">Everyone (Public)</option>
+                        <option value="MUTUAL_FOLLOW_FRIENDS">Friends (Mutual Followers)</option>
+                        <option value="SELF_ONLY">Only Me (Private)</option>
+                    </select>
+                </div>
+
+                <!-- Interaction Settings (Content Sharing Guidelines: none checked by default) -->
+                <label style="font-size:0.8rem;color:var(--text-muted);font-weight:600;margin-bottom:8px;display:block;">Interaction Settings</label>
+                <div class="settings-grid">
+                    <div class="toggle-row">
+                        <label>Allow Comments</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="allowComments">
+                            <span class="toggle-slider"></span>
+                        </div>
+                    </div>
+                    <div class="toggle-row">
+                        <label>Allow Duets</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="allowDuets">
+                            <span class="toggle-slider"></span>
+                        </div>
+                    </div>
+                    <div class="toggle-row">
+                        <label>Allow Stitches</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="allowStitches">
+                            <span class="toggle-slider"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commercial Content Disclosure (Content Sharing Guidelines requirement) -->
+                <div class="commercial-disclosure">
+                    <div class="cd-header">
+                        <label>Commercial Content Disclosure</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="commercialContent">
+                            <span class="toggle-slider"></span>
+                        </div>
+                    </div>
+                    <div class="cd-desc">
+                        Turn this on if your content promotes goods or services in exchange for something of value.
+                        Your video may be labeled "Promotional content" or "Paid partnership."
+                    </div>
+                </div>
+
+                <!-- Legal Declarations (Content Sharing Guidelines requirement) -->
+                <div class="legal-notice">
+                    By posting, you agree to TikTok's
+                    <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank">Music Usage Confirmation</a> and confirm this content complies with TikTok's
+                    <a href="https://www.tiktok.com/community-guidelines" target="_blank">Community Guidelines</a>.
+                    Your use of sounds may be restricted by TikTok's policies. Posted content will be visible per the privacy setting selected above.
+                </div>
+
+                <button class="btn btn-primary" id="postBtn" onclick="submitLink()" disabled>
+                    Post to TikTok
+                </button>
+
+                <!-- Post-upload success notification (Content Sharing Guidelines requirement) -->
+                <div class="post-success-banner" id="postSuccessBanner">
+                    <div class="check-icon">&#10003;</div>
+                    <div class="msg">Your post has been submitted to TikTok!</div>
+                    <div class="sub-msg">It may take a few moments to appear on your profile. Check your TikTok inbox for updates.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab: Create Post (niche / manual) -->
+    <div class="tab-content" id="tab-create">
+        <div id="createResult" class="result-alert"></div>
+        <div class="panel">
+            <h3>Create a TikTok Post</h3>
+
+            <!-- Creator Info -->
+            <div class="creator-info-bar">
+                <div class="creator-avatar" id="createCreatorAvatar">A</div>
+                <div>
+                    <div class="creator-name" id="createCreatorName">—</div>
+                    <div class="creator-handle" id="createCreatorHandle">Not connected</div>
+                </div>
+            </div>
+
+            <!-- Overlay Text -->
+            <div class="form-group">
+                <label>Overlay Text (displayed on the video)</label>
+                <textarea id="createOverlayText" rows="3" placeholder="The Dyatlov Pass incident remains unexplained to this day..."></textarea>
+            </div>
+
+            <!-- Caption -->
+            <div class="form-group">
+                <label>Caption / Description</label>
+                <textarea id="createCaption" rows="3" placeholder="Facts that will keep you up at night... #horror #creepy #scary"></textarea>
+            </div>
+
+            <!-- Background -->
+            <div class="form-group">
+                <label>Background</label>
+                <select id="createBackground">
+                    <option value="random">Random Creepy Background</option>
+                    <option value="abandoned_building_04.jpg">Abandoned Building</option>
+                    <option value="dark_forest_01.jpg">Dark Forest</option>
+                    <option value="foggy_road_02.jpg">Foggy Road</option>
+                    <option value="dark_hallway_03.jpg">Dark Hallway</option>
+                    <option value="dark_stairs_05.jpg">Dark Stairs</option>
+                    <option value="creepy_window_06.jpg">Creepy Window</option>
+                    <option value="night_trees_07.jpg">Night Trees</option>
+                    <option value="dark_tunnel_08.jpg">Dark Tunnel</option>
+                    <option value="misty_graveyard_09.jpg">Misty Graveyard</option>
+                    <option value="dark_door_10.jpg">Dark Door</option>
+                </select>
+            </div>
+
+            <!-- Sound -->
+            <div class="form-group">
+                <label>Audio</label>
+                <select id="createSound">
+                    <option value="random">Random Scary Sound</option>
+                    <option value="creepy_ambient_01.mp3">Creepy Ambient</option>
+                    <option value="horror_ambience_sfx_01.mp3">Horror Ambience</option>
+                    <option value="horror_tension_sfx_02.mp3">Horror Tension</option>
+                    <option value="creepy_atmosphere_sfx_03.mp3">Creepy Atmosphere</option>
+                    <option value="dark_suspense_sfx_04.mp3">Dark Suspense</option>
+                    <option value="eerie_drone_sfx_05.mp3">Eerie Drone</option>
+                    <option value="horror_whisper_sfx_06.mp3">Horror Whisper</option>
+                    <option value="creepy_wind_sfx_07.mp3">Creepy Wind</option>
+                    <option value="dark_drone_sfx_08.mp3">Dark Drone</option>
+                    <option value="piano_horror.mp3">Piano Horror</option>
+                    <option value="dark_shadows.mp3">Dark Shadows</option>
+                    <option value="horror_echoes.mp3">Horror Echoes</option>
+                </select>
+            </div>
+
+            <!-- Privacy Level -->
+            <div class="form-group">
+                <label>Who can view this video</label>
+                <select id="createPrivacy">
+                    <option value="" disabled selected>Select visibility...</option>
+                    <option value="PUBLIC_TO_EVERYONE">Everyone (Public)</option>
+                    <option value="MUTUAL_FOLLOW_FRIENDS">Friends (Mutual Followers)</option>
+                    <option value="SELF_ONLY">Only Me (Private)</option>
+                </select>
+            </div>
+
+            <!-- Interaction Settings -->
+            <label style="font-size:0.8rem;color:var(--text-muted);font-weight:600;margin-bottom:8px;display:block;">Interaction Settings</label>
+            <div class="settings-grid">
+                <div class="toggle-row">
+                    <label>Allow Comments</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="createAllowComments">
+                        <span class="toggle-slider"></span>
+                    </div>
+                </div>
+                <div class="toggle-row">
+                    <label>Allow Duets</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="createAllowDuets">
+                        <span class="toggle-slider"></span>
+                    </div>
+                </div>
+                <div class="toggle-row">
+                    <label>Allow Stitches</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="createAllowStitches">
+                        <span class="toggle-slider"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Commercial Disclosure -->
+            <div class="commercial-disclosure">
+                <div class="cd-header">
+                    <label>Commercial Content Disclosure</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="createCommercial">
+                        <span class="toggle-slider"></span>
+                    </div>
+                </div>
+                <div class="cd-desc">Turn this on if your content promotes goods or services in exchange for something of value.</div>
+            </div>
+
+            <!-- Legal -->
+            <div class="legal-notice">
+                By posting, you agree to TikTok's
+                <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank">Music Usage Confirmation</a> and confirm this content complies with TikTok's
+                <a href="https://www.tiktok.com/community-guidelines" target="_blank">Community Guidelines</a>.
+            </div>
+
+            <button class="btn btn-primary" id="createPostBtn" onclick="submitCreatePost()">
+                Post to TikTok
+            </button>
+
+            <div class="post-success-banner" id="createSuccessBanner">
+                <div class="check-icon">&#10003;</div>
+                <div class="msg">Your post has been submitted to TikTok!</div>
+                <div class="sub-msg">It may take a few moments to appear on your profile. Check your TikTok inbox for updates.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab: Activity -->
+    <div class="tab-content {% if account_niche | default('fashion') != 'fashion' %}active{% endif %}" id="tab-activity">
+        <div class="panel">
+            <h3>Recent Posts</h3>
+            <div id="activityList">
+                <p style="color:var(--text-muted);font-size:0.85rem;">Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab: Queue -->
+    <div class="tab-content" id="tab-queue">
+        <div class="panel">
+            <h3>Current Queue</h3>
+            <div id="queueList">
+                <p style="color:var(--text-muted);font-size:0.85rem;">Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab: Auto Worker -->
+    <div class="tab-content" id="tab-autoworker">
+        <!-- Status Banner -->
+        <div class="aw-status-banner stopped" id="awBanner">
+            <div class="pulse-dot off" id="awDot"></div>
+            <span id="awBannerText">Auto Worker is stopped</span>
+            <span id="awUptime" style="margin-left:auto;font-size:0.75rem;color:var(--text-muted);"></span>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="aw-countdown" id="awCountdownSection" style="display:none;">
+            <div class="label">Next Post In</div>
+            <div class="timer" id="awTimer">--:--:--</div>
+            <div class="sub" id="awTimerSub"></div>
+        </div>
+
+        <!-- 3 Queued Post Cards -->
+        <div class="aw-cards" id="awCards">
+            <div class="aw-card empty">Waiting to start...</div>
+            <div class="aw-card empty">Waiting to start...</div>
+            <div class="aw-card empty">Waiting to start...</div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div class="panel">
+            <h3>Settings</h3>
+            <div class="aw-settings">
+                <div class="form-group">
+                    <label>Post Spacing (minutes)</label>
+                    <input type="number" id="awSpacing" value="90" min="60" max="360" step="10">
+                    <div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px;">Min 60 min. Default 90 min (~5 posts/day)</div>
+                </div>
+                <div class="form-group" id="awCategoryGroup">
+                    <label id="awCategoryLabel">Categories</label>
+                    <div class="aw-categories" id="awCategoryList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Run / Stop Buttons -->
+            <div class="aw-actions">
+                <button class="btn-run" id="awRunBtn" onclick="startAutoWorker()">Run Auto Worker</button>
+                <button class="btn-stop" id="awStopBtn" onclick="stopAutoWorker()" style="display:none;">Stop</button>
+            </div>
+        </div>
+
+        <!-- Discovery Log -->
+        <div class="panel">
+            <h3>Discovery Log</h3>
+            <div class="aw-log" id="awLog">
+                <div class="aw-log-entry" style="color:var(--text-muted);">No activity yet</div>
+            </div>
+        </div>
+    </div>
+
+    {% endif %}
+</div>
+
+<!-- Add Account Modal -->
+<div class="modal-overlay" id="addAccountModal">
+    <div class="modal">
+        <h2>Add New Account</h2>
+        <div id="addAccountError" class="result-alert error" style="display:none;"></div>
+        <div class="form-group">
+            <label>Account ID (lowercase, no spaces)</label>
+            <input type="text" id="newAccountId" placeholder="e.g. mybrand" pattern="[a-z0-9]+" />
+        </div>
+        <div class="form-group">
+            <label>Display Name</label>
+            <input type="text" id="newDisplayName" placeholder="e.g. My Brand Name" />
+        </div>
+        <div class="form-group">
+            <label>TikTok Username (optional)</label>
+            <input type="text" id="newTiktokUsername" placeholder="e.g. @mybrand" />
+        </div>
+        <div class="form-group">
+            <label>Niche</label>
+            <select id="newNiche">
+                <option value="fashion">Fashion (product links)</option>
+                <option value="horror">Horror (auto-generated)</option>
+                <option value="nostalgia">Nostalgia (auto-generated)</option>
+                <option value="niche">Other Niche (auto-generated)</option>
+            </select>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeAddAccountModal()">Cancel</button>
+            <button class="btn btn-primary" id="addAccountBtn" onclick="submitAddAccount()">Add Account</button>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer style="
+    text-align:center;
+    padding:32px 24px;
+    margin-top:40px;
+    border-top:1px solid var(--border);
+    color:var(--text-muted);
+    font-size:0.8rem;
+">
+    <div style="margin-bottom:10px;">
+        <a href="/terms" style="color:var(--text-muted);text-decoration:none;margin:0 12px;transition:color 0.2s;">Terms of Service</a>
+        <span style="opacity:0.3;">|</span>
+        <a href="/privacy" style="color:var(--text-muted);text-decoration:none;margin:0 12px;transition:color 0.2s;">Privacy Policy</a>
+        <span style="opacity:0.3;">|</span>
+        <a href="/" style="color:var(--text-muted);text-decoration:none;margin:0 12px;transition:color 0.2s;">Arcadia Trends</a>
+    </div>
+    <div>&copy; 2026 Arcadia Trends &mdash; arcadiatrends.online</div>
+</footer>
+
+<script>
+const B = "{{ B }}";
+let currentAccount = "{{ current_account | default('arcadia') }}";
+let accountNiche = "{{ account_niche | default('fashion') }}";
+let accountsData = []; // populated by loadAccounts()
+
+// ── Account display names & TikTok usernames ──
+const ACCOUNT_META = {
+    'arcadia':   { display: 'Arcadia Trends',      tiktok: '@arcadiatrends',      niceNiche: 'Fashion' },
+    'horror':    { display: 'Witching Hour Facts',  tiktok: '@witchinghourfacts',  niceNiche: 'Horror' },
+    'nostalgia': { display: 'Nostalgia Rewind',     tiktok: '@nostalgiarewind',    niceNiche: 'Nostalgia' },
+};
+
+// ── Accent Colors per Niche ──
+const NICHE_ACCENTS = {
+    'fashion':   { accent: '#FE2C55', glow: 'rgba(254, 44, 85, 0.15)', secondary: '#25F4EE' },
+    'horror':    { accent: '#FF3333', glow: 'rgba(139, 0, 0, 0.20)',   secondary: '#8B0000' },
+    'nostalgia': { accent: '#FFB347', glow: 'rgba(255, 179, 71, 0.15)', secondary: '#D4A574' },
+};
+
+function applyAccentColors() {
+    const colors = NICHE_ACCENTS[accountNiche] || NICHE_ACCENTS['fashion'];
+    document.documentElement.style.setProperty('--accent', colors.accent);
+    document.documentElement.style.setProperty('--accent-glow', colors.glow);
+    document.documentElement.style.setProperty('--accent-secondary', colors.secondary);
+}
+
+function updateDashHeader() {
+    const meta = ACCOUNT_META[currentAccount];
+    const titleEl = document.getElementById('dashTitle');
+    const subEl = document.getElementById('dashSubtitle');
+    if (titleEl && meta) {
+        titleEl.textContent = meta.display + ' \u2014 ' + meta.niceNiche;
+    }
+    if (subEl) {
+        if (accountNiche === 'fashion') {
+            subEl.textContent = 'Paste product links, generate posts, and automate your TikTok content pipeline';
+        } else {
+            subEl.textContent = 'Auto-generated ' + (meta ? meta.niceNiche.toLowerCase() : accountNiche) + ' content pipeline';
+        }
+    }
+    // Update creator info bars (both tabs)
+    if (meta) {
+        const initial = meta.display.charAt(0);
+        ['creatorAvatar', 'createCreatorAvatar'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = initial; });
+        ['creatorNickname', 'createCreatorName'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = meta.display; });
+        ['creatorHandle', 'createCreatorHandle'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = meta.tiktok || 'Not connected'; });
+    }
+}
+
+// Apply accent + header immediately
+applyAccentColors();
+updateDashHeader();
+
+// ── Account Tabs Bar ──
+
+async function loadAccounts() {
+    try {
+        const resp = await fetch(B + '/api/accounts');
+        const data = await resp.json();
+        // API returns accounts as object { id: {...} }, convert to array
+        const accts = data.accounts || {};
+        if (Array.isArray(accts)) {
+            accountsData = accts;
+        } else {
+            accountsData = Object.entries(accts).map(([id, info]) => ({
+                name: id,
+                niche: info.niche || 'fashion',
+                authenticated: info.authenticated || false,
+                display_name: info.display_name || id,
+                username: info.username || '',
+            }));
+        }
+        renderAccountTabs();
+    } catch (e) {
+        console.error('Failed to load accounts:', e);
+        accountsData = [{name: currentAccount, niche: accountNiche, authenticated: {{ 'true' if authenticated else 'false' }}}];
+        renderAccountTabs();
+    }
+}
+
+function renderAccountTabs() {
+    const container = document.getElementById('accountTabsBar');
+    if (!container) return;
+
+    let html = accountsData.map(acc => {
+        const isActive = acc.name === currentAccount;
+        const dotClass = acc.authenticated ? 'connected' : 'disconnected';
+        const meta = ACCOUNT_META[acc.name] || {
+            display: acc.display_name || acc.name,
+            niceNiche: (acc.niche || 'fashion').charAt(0).toUpperCase() + (acc.niche || 'fashion').slice(1),
+        };
+        const nicheClass = acc.niche || 'fashion';
+        return `<div class="account-tab ${isActive ? 'active' : ''}" onclick="switchAccount('${acc.name}')">
+            <span class="auth-dot ${dotClass}"></span>
+            <span>${meta.display}</span>
+            <span class="niche-tag ${nicheClass}">${meta.niceNiche}</span>
+        </div>`;
+    }).join('');
+
+    // Add "+" button
+    html += `<div class="account-tab-add" onclick="openAddAccountModal()" title="Add new account">+</div>`;
+    container.innerHTML = html;
+}
+
+function switchAccount(name) {
+    if (name === currentAccount) return;
+    window.location.href = B + '/dashboard?account=' + name;
+}
+
+// ── Add Account Modal ──
+function openAddAccountModal() {
+    document.getElementById('addAccountModal').classList.add('open');
+    document.getElementById('addAccountError').style.display = 'none';
+    document.getElementById('newAccountId').value = '';
+    document.getElementById('newDisplayName').value = '';
+    document.getElementById('newTiktokUsername').value = '';
+    document.getElementById('newNiche').value = 'fashion';
+    document.getElementById('newAccountId').focus();
+}
+
+function closeAddAccountModal() {
+    document.getElementById('addAccountModal').classList.remove('open');
+}
+
+async function submitAddAccount() {
+    const accountId = document.getElementById('newAccountId').value.trim().toLowerCase();
+    const displayName = document.getElementById('newDisplayName').value.trim();
+    const tiktokUsername = document.getElementById('newTiktokUsername').value.trim();
+    const niche = document.getElementById('newNiche').value;
+    const errEl = document.getElementById('addAccountError');
+    const btn = document.getElementById('addAccountBtn');
+
+    if (!accountId || !displayName) {
+        errEl.textContent = 'Account ID and Display Name are required.';
+        errEl.style.display = 'block';
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Adding...';
+    errEl.style.display = 'none';
+
+    try {
+        const resp = await fetch(B + '/api/accounts/add', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                account_id: accountId,
+                display_name: displayName,
+                tiktok_username: tiktokUsername,
+                niche: niche,
+            }),
+        });
+        const data = await resp.json();
+
+        if (data.ok) {
+            closeAddAccountModal();
+            // Navigate to the new account's dashboard
+            window.location.href = B + '/dashboard?account=' + accountId;
+        } else {
+            errEl.textContent = data.error || 'Failed to add account';
+            errEl.style.display = 'block';
+        }
+    } catch (e) {
+        errEl.textContent = 'Network error: ' + e.message;
+        errEl.style.display = 'block';
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Add Account';
+}
+
+// Close modal on overlay click
+document.getElementById('addAccountModal').addEventListener('click', function(e) {
+    if (e.target === this) closeAddAccountModal();
+});
+
+// Load accounts on page load
+loadAccounts();
+</script>
+
+{% if authenticated %}
+<script>
+let selectedFormat = "carousel";
+let previewTimeout = null;
+let previewData = null;
+
+let awPollInterval = null;
+let awCountdownInterval = null;
+let awNextPostTs = null;
+let awSelectedCategories = new Set();
+const ALL_CATEGORIES = ["dress", "pants", "top", "shoes", "bag", "jewelry", "swimwear", "accessories"];
+
+const NICHE_NAMES = {
+    'nostalgia': 'Nostalgia Prompts',
+    'horror': 'Horror Prompts'
+};
+
+// ── Niche-aware UI Setup ──
+function setupNicheUI() {
+    const isFashion = (accountNiche === 'fashion');
+
+    // Add Link tab: show/hide based on niche
+    const fashionForm = document.getElementById('fashionLinkForm');
+    const nicheMsg = document.getElementById('nicheLinkMsg');
+    const nicheLinkLabel = document.getElementById('nicheLinkLabel');
+
+    if (fashionForm && nicheMsg) {
+        if (isFashion) {
+            fashionForm.style.display = 'block';
+            nicheMsg.style.display = 'none';
+        } else {
+            fashionForm.style.display = 'none';
+            nicheMsg.style.display = 'block';
+            if (nicheLinkLabel) {
+                nicheLinkLabel.textContent = (NICHE_NAMES[accountNiche] || accountNiche) + ' Account';
+            }
+        }
+    }
+
+    // Auto Worker settings: categories vs niche label
+    const catGroup = document.getElementById('awCategoryGroup');
+    const catLabel = document.getElementById('awCategoryLabel');
+    const catList = document.getElementById('awCategoryList');
+
+    if (catGroup && catLabel && catList) {
+        if (isFashion) {
+            catLabel.textContent = 'Categories';
+            catList.style.display = 'flex';
+        } else {
+            catLabel.textContent = 'Niche: ' + (accountNiche.charAt(0).toUpperCase() + accountNiche.slice(1));
+            catList.innerHTML = '<span class="niche-badge">' + (NICHE_NAMES[accountNiche] || accountNiche) + '</span>';
+        }
+    }
+}
+
+// Run niche setup on load
+setupNicheUI();
+
+// Load activity on init for niche accounts (activity is default tab)
+if (accountNiche !== 'fashion') {
+    loadActivity();
+}
+
+// ── Tab Switching ──
+function switchTab(name) {
+    // Don't allow switching to 'add' tab for niche accounts
+    if (name === 'add' && accountNiche !== 'fashion') {
+        name = 'activity';
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    // Find the clicked button by data-tab attribute
+    const targetBtn = document.querySelector('.tab-btn[data-tab="' + name + '"]');
+    if (targetBtn) targetBtn.classList.add('active');
+    const targetTab = document.getElementById('tab-' + name);
+    if (targetTab) targetTab.classList.add('active');
+
+    if (name === 'activity') loadActivity();
+    if (name === 'queue') loadQueue();
+    if (name === 'autoworker') {
+        initAutoWorkerTab();
+        startAwPolling();
+    } else {
+        stopAwPolling();
+    }
+}
+
+// ── Format Selector ──
+function selectFormat(fmt, el) {
+    selectedFormat = fmt;
+    document.querySelectorAll('.format-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+}
+
+// ── Preview ──
+function debouncePreview() {
+    clearTimeout(previewTimeout);
+    const url = document.getElementById('linkUrl').value.trim();
+    if (!url || !url.startsWith('http')) {
+        document.getElementById('previewCard').classList.remove('visible');
+        document.getElementById('postBtn').disabled = true;
+        return;
+    }
+    previewTimeout = setTimeout(() => fetchPreview(url), 600);
+}
+
+async function fetchPreview(url) {
+    try {
+        const resp = await fetch(B + '/api/preview-link?url=' + encodeURIComponent(url) + '&account=' + encodeURIComponent(currentAccount));
+        const data = await resp.json();
+        previewData = data;
+
+        if (data.error && !data.title) {
+            document.getElementById('previewCard').classList.remove('visible');
+            return;
+        }
+
+        document.getElementById('previewImg').src = data.image_url || '';
+        document.getElementById('previewTitle').textContent = data.title || 'Unknown Product';
+
+        const imgCount = (data.gallery_images || []).length;
+        document.getElementById('previewMeta').textContent =
+            `${imgCount} image${imgCount !== 1 ? 's' : ''} found` +
+            (data.product_type ? ` \u00b7 ${data.product_type}` : '');
+
+        const badge = document.getElementById('previewBadge');
+        if (data.platform === 'amazon') {
+            badge.textContent = 'Amazon';
+            badge.className = 'badge badge-amazon';
+        } else {
+            badge.textContent = data.platform || 'Generic';
+            badge.className = 'badge badge-generic';
+        }
+
+        document.getElementById('previewCaption').textContent = data.caption_preview || '';
+        document.getElementById('previewCard').classList.add('visible');
+        document.getElementById('postBtn').disabled = false;
+    } catch (e) {
+        console.error('Preview failed:', e);
+    }
+}
+
+// ── Submit Link ──
+async function submitLink() {
+    const url = document.getElementById('linkUrl').value.trim();
+    if (!url) return;
+
+    const btn = document.getElementById('postBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Posting...';
+
+    const resultEl = document.getElementById('ingestResult');
+    resultEl.style.display = 'none';
+
+    const privacyLevel = document.getElementById('privacyLevel').value;
+    if (!privacyLevel) {
+        resultEl.className = 'result-alert error';
+        resultEl.textContent = 'Please select a privacy/visibility level before posting.';
+        resultEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Post to TikTok';
+        return;
+    }
+
+    const body = {
+        url: url,
+        post_format: selectedFormat,
+        caption: document.getElementById('customCaption').value.trim(),
+        account: currentAccount,
+        privacy_level: privacyLevel,
+        disable_comment: !document.getElementById('allowComments').checked,
+        disable_duet: !document.getElementById('allowDuets').checked,
+        disable_stitch: !document.getElementById('allowStitches').checked,
+        commercial_content: document.getElementById('commercialContent').checked,
+    };
+
+    try {
+        const resp = await fetch(B + '/api/ingest-link', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(body),
+        });
+        const data = await resp.json();
+
+        if (data.ok) {
+            resultEl.className = 'result-alert success';
+            resultEl.textContent = `Queued! Job ${data.job_id.slice(0,8)}... \u00b7 ${data.post_format} \u00b7 ${data.image_count} images`;
+            resultEl.style.display = 'block';
+            document.getElementById('linkUrl').value = '';
+            document.getElementById('customCaption').value = '';
+            document.getElementById('previewCard').classList.remove('visible');
+            document.getElementById('privacyLevel').selectedIndex = 0;
+            document.getElementById('allowComments').checked = false;
+            document.getElementById('allowDuets').checked = false;
+            document.getElementById('allowStitches').checked = false;
+            document.getElementById('commercialContent').checked = false;
+            // Show post-upload notification banner
+            const banner = document.getElementById('postSuccessBanner');
+            banner.style.display = 'block';
+            setTimeout(() => { banner.style.display = 'none'; }, 10000);
+            btn.disabled = true;
+        } else {
+            resultEl.className = 'result-alert error';
+            resultEl.textContent = data.error || 'Failed to queue post';
+            resultEl.style.display = 'block';
+        }
+    } catch (e) {
+        resultEl.className = 'result-alert error';
+        resultEl.textContent = 'Network error: ' + e.message;
+        resultEl.style.display = 'block';
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Post to TikTok';
+    setTimeout(() => { resultEl.style.display = 'none'; }, 8000);
+}
+
+// ── Create Post (niche) ──
+async function submitCreatePost() {
+    const overlayText = document.getElementById('createOverlayText').value.trim();
+    const caption = document.getElementById('createCaption').value.trim();
+    const privacy = document.getElementById('createPrivacy').value;
+    const background = document.getElementById('createBackground').value;
+    const sound = document.getElementById('createSound').value;
+
+    const btn = document.getElementById('createPostBtn');
+    const resultEl = document.getElementById('createResult');
+    resultEl.style.display = 'none';
+
+    if (!overlayText) {
+        resultEl.className = 'result-alert error';
+        resultEl.textContent = 'Please enter overlay text for the video.';
+        resultEl.style.display = 'block';
+        return;
+    }
+    if (!caption) {
+        resultEl.className = 'result-alert error';
+        resultEl.textContent = 'Please enter a caption.';
+        resultEl.style.display = 'block';
+        return;
+    }
+    if (!privacy) {
+        resultEl.className = 'result-alert error';
+        resultEl.textContent = 'Please select a privacy/visibility level.';
+        resultEl.style.display = 'block';
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Creating & Posting...';
+
+    const body = {
+        overlay_text: overlayText,
+        caption: caption,
+        background: background,
+        sound: sound,
+        account: currentAccount,
+        privacy_level: privacy,
+        disable_comment: !document.getElementById('createAllowComments').checked,
+        disable_duet: !document.getElementById('createAllowDuets').checked,
+        disable_stitch: !document.getElementById('createAllowStitches').checked,
+    };
+
+    try {
+        const resp = await fetch(B + '/api/create-niche-post', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(body),
+        });
+        const data = await resp.json();
+
+        if (data.ok) {
+            resultEl.className = 'result-alert success';
+            resultEl.textContent = `Queued! Job ${data.job_id.slice(0,8)}... — niche video post`;
+            resultEl.style.display = 'block';
+            const banner = document.getElementById('createSuccessBanner');
+            banner.style.display = 'block';
+            setTimeout(() => { banner.style.display = 'none'; }, 10000);
+        } else {
+            resultEl.className = 'result-alert error';
+            resultEl.textContent = data.error || 'Failed to create post';
+            resultEl.style.display = 'block';
+        }
+    } catch (e) {
+        resultEl.className = 'result-alert error';
+        resultEl.textContent = 'Network error: ' + e.message;
+        resultEl.style.display = 'block';
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Post to TikTok';
+    setTimeout(() => { resultEl.style.display = 'none'; }, 8000);
+}
+
+// ── Activity ──
+async function loadActivity() {
+    try {
+        const resp = await fetch(B + '/api/recent-posts?limit=20&account=' + encodeURIComponent(currentAccount));
+        const data = await resp.json();
+        const list = document.getElementById('activityList');
+
+        if (!data.posts || data.posts.length === 0) {
+            list.innerHTML = '<p style="color:var(--text-muted);font-size:0.85rem;">No posts yet. Add a link to get started!</p>';
+            return;
+        }
+
+        list.innerHTML = data.posts.map(p => {
+            const imgs = p.image_urls || [];
+            const thumb = imgs[0] || '';
+            const date = new Date((p.posted_at || 0) * 1000).toLocaleString();
+            return `<div class="activity-item">
+                ${thumb ? `<img class="activity-thumb" src="${thumb}" alt="">` : ''}
+                <div class="activity-info">
+                    <div class="title">${(p.title || p.caption || 'Post').substring(0, 60)}</div>
+                    <div class="meta">${date} \u00b7 ${p.post_format || 'carousel'}</div>
+                </div>
+                <span class="activity-status status-posted">Posted</span>
+            </div>`;
+        }).join('');
+    } catch (e) {
+        document.getElementById('activityList').innerHTML = '<p style="color:var(--red);">Failed to load activity</p>';
+    }
+}
+
+// ── Queue ──
+async function loadQueue() {
+    try {
+        const resp = await fetch(B + '/api/queue?account=' + encodeURIComponent(currentAccount));
+        const data = await resp.json();
+        const list = document.getElementById('queueList');
+        const jobs = (data.jobs || []).reverse();
+
+        if (jobs.length === 0) {
+            list.innerHTML = '<p style="color:var(--text-muted);font-size:0.85rem;">Queue is empty.</p>';
+            return;
+        }
+
+        list.innerHTML = jobs.map(j => {
+            const payload = j.payload || {};
+            const title = payload.title || payload.source_url || 'Job';
+            const status = j.status || 'queued';
+            const statusClass = 'status-' + status;
+            const error = j.error ? `<div style="color:var(--red);font-size:0.7rem;margin-top:2px;">${j.error.substring(0, 80)}</div>` : '';
+            return `<div class="activity-item">
+                <div class="activity-info">
+                    <div class="title">${title.substring(0, 60)}</div>
+                    <div class="meta">Attempt ${j.attempts || 0} \u00b7 ${payload.post_format || 'carousel'}</div>
+                    ${error}
+                </div>
+                <span class="activity-status ${statusClass}">${status}</span>
+            </div>`;
+        }).join('');
+    } catch (e) {
+        document.getElementById('queueList').innerHTML = '<p style="color:var(--red);">Failed to load queue</p>';
+    }
+}
+
+// ── Worker Status Polling ──
+async function pollWorkerStatus() {
+    try {
+        const resp = await fetch(B + '/api/worker-stats?account=' + encodeURIComponent(currentAccount));
+        const data = await resp.json();
+        const el = document.getElementById('workerStatus');
+        const sub = document.getElementById('workerSub');
+        if (data.worker && data.worker.alive) {
+            el.textContent = 'Active';
+            el.className = 'value green';
+            sub.textContent = `${data.queue.queued} queued \u00b7 ${data.daily.remaining} posts remaining today`;
+        } else {
+            el.textContent = 'Offline';
+            el.className = 'value red';
+            sub.textContent = 'Worker not responding';
+        }
+    } catch (e) {}
+}
+
+// Poll worker status every 15s
+setInterval(pollWorkerStatus, 15000);
+pollWorkerStatus();
+
+// ── Auto Worker ──
+
+function initAutoWorkerTab() {
+    const isFashion = (accountNiche === 'fashion');
+    const container = document.getElementById('awCategoryList');
+    const catLabel = document.getElementById('awCategoryLabel');
+
+    if (isFashion) {
+        // Build category chips if not done yet
+        if (container.children.length === 0 || container.querySelector('.niche-badge')) {
+            container.innerHTML = '';
+            container.style.display = 'flex';
+            if (catLabel) catLabel.textContent = 'Categories';
+            ALL_CATEGORIES.forEach(cat => {
+                awSelectedCategories.add(cat); // all selected by default
+                const chip = document.createElement('span');
+                chip.className = 'aw-cat-chip selected';
+                chip.textContent = cat;
+                chip.dataset.cat = cat;
+                chip.onclick = () => toggleAwCategory(chip, cat);
+                container.appendChild(chip);
+            });
+        }
+    } else {
+        // Niche mode: show niche label instead of categories
+        if (catLabel) catLabel.textContent = 'Niche: ' + (accountNiche.charAt(0).toUpperCase() + accountNiche.slice(1));
+        container.innerHTML = '<span class="niche-badge">' + (NICHE_NAMES[accountNiche] || accountNiche) + '</span>';
+    }
+
+    loadAutoWorkerStatus();
+}
+
+function toggleAwCategory(chip, cat) {
+    if (awSelectedCategories.has(cat)) {
+        awSelectedCategories.delete(cat);
+        chip.classList.remove('selected');
+    } else {
+        awSelectedCategories.add(cat);
+        chip.classList.add('selected');
+    }
+}
+
+function startAwPolling() {
+    stopAwPolling();
+    loadAutoWorkerStatus();
+    awPollInterval = setInterval(loadAutoWorkerStatus, 10000);
+    awCountdownInterval = setInterval(updateAwCountdown, 1000);
+}
+
+function stopAwPolling() {
+    if (awPollInterval) { clearInterval(awPollInterval); awPollInterval = null; }
+    if (awCountdownInterval) { clearInterval(awCountdownInterval); awCountdownInterval = null; }
+}
+
+async function loadAutoWorkerStatus() {
+    try {
+        const resp = await fetch(B + '/api/auto-worker/status?account=' + encodeURIComponent(currentAccount));
+        const data = await resp.json();
+        renderAutoWorkerUI(data);
+    } catch (e) {
+        console.error('Auto-worker status failed:', e);
+    }
+}
+
+function renderAutoWorkerUI(data) {
+    const banner = document.getElementById('awBanner');
+    const dot = document.getElementById('awDot');
+    const bannerText = document.getElementById('awBannerText');
+    const uptime = document.getElementById('awUptime');
+    const countdownSection = document.getElementById('awCountdownSection');
+    const runBtn = document.getElementById('awRunBtn');
+    const stopBtn = document.getElementById('awStopBtn');
+
+    if (data.running) {
+        banner.className = 'aw-status-banner running';
+        dot.className = 'pulse-dot';
+        bannerText.textContent = 'Auto Worker is running';
+        uptime.textContent = data.uptime ? `Uptime: ${data.uptime}` : '';
+        runBtn.style.display = 'none';
+        stopBtn.style.display = 'inline-block';
+        countdownSection.style.display = 'block';
+
+        // Update spacing input to reflect current setting
+        document.getElementById('awSpacing').value = data.spacing_minutes || 90;
+
+        // Update category selection (fashion only)
+        if (accountNiche === 'fashion' && data.categories) {
+            awSelectedCategories = new Set(data.categories);
+            document.querySelectorAll('.aw-cat-chip').forEach(chip => {
+                chip.classList.toggle('selected', awSelectedCategories.has(chip.dataset.cat));
+            });
+        }
+    } else {
+        banner.className = 'aw-status-banner stopped';
+        dot.className = 'pulse-dot off';
+        bannerText.textContent = 'Auto Worker is stopped';
+        uptime.textContent = '';
+        runBtn.style.display = 'inline-block';
+        stopBtn.style.display = 'none';
+        countdownSection.style.display = data.queued_count > 0 ? 'block' : 'none';
+    }
+
+    // Store next_post_ts for countdown
+    awNextPostTs = data.next_post_ts || null;
+    updateAwCountdown();
+    const sub = document.getElementById('awTimerSub');
+    sub.textContent = `${data.queued_count}/${data.target} slots filled`;
+
+    // Render cards (niche-aware)
+    renderAutoCards(data.queued_cards || [], data.target || 3);
+
+    // Render discovery log
+    renderAwLog(data.discovery_log || []);
+}
+
+function updateAwCountdown() {
+    const timerEl = document.getElementById('awTimer');
+    if (!awNextPostTs) {
+        timerEl.textContent = '--:--:--';
+        return;
+    }
+    const now = Math.floor(Date.now() / 1000);
+    let diff = awNextPostTs - now;
+    if (diff <= 0) {
+        timerEl.textContent = '00:00:00';
+        return;
+    }
+    const h = Math.floor(diff / 3600);
+    const m = Math.floor((diff % 3600) / 60);
+    const s = diff % 60;
+    timerEl.textContent =
+        String(h).padStart(2, '0') + ':' +
+        String(m).padStart(2, '0') + ':' +
+        String(s).padStart(2, '0');
+}
+
+function renderAutoCards(cards, target) {
+    const container = document.getElementById('awCards');
+    const isFashion = (accountNiche === 'fashion');
+    let html = '';
+
+    for (let i = 0; i < target; i++) {
+        if (i < cards.length) {
+            const c = cards[i];
+            const now = Math.floor(Date.now() / 1000);
+            let diff = (c.not_before || 0) - now;
+            let cardTimer = '';
+            if (diff > 0) {
+                const h = Math.floor(diff / 3600);
+                const m = Math.floor((diff % 3600) / 60);
+                const s = diff % 60;
+                cardTimer = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+            } else {
+                cardTimer = 'Ready';
+            }
+
+            const badge = c.product_type || c.category || (isFashion ? 'product' : accountNiche);
+            const caption = (c.caption_preview || '').substring(0, 100);
+
+            if (!isFashion) {
+                // Niche card: show overlay_text prominently, no product image
+                const overlayText = c.overlay_text || c.title || 'Prompt';
+                html += `<div class="aw-card" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">
+                    <div class="aw-card-body" style="padding: 20px;">
+                        <div style="font-size: 1.1rem; font-weight: 700; line-height: 1.4; margin-bottom: 10px; color: var(--text);">
+                            ${overlayText.substring(0, 120)}
+                        </div>
+                        <div class="caption">${caption}</div>
+                        <div class="card-meta">
+                            <span class="aw-card-badge">${badge}</span>
+                            <span class="aw-card-timer" data-nb="${c.not_before || 0}">${cardTimer}</span>
+                        </div>
+                    </div>
+                </div>`;
+            } else {
+                // Fashion card: product image + title
+                const imgHtml = c.image_url
+                    ? `<img class="aw-card-img" src="${c.image_url}" alt="" onerror="this.style.display='none'">`
+                    : `<div class="aw-card-img" style="display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:0.8rem;">No image</div>`;
+
+                html += `<div class="aw-card">
+                    ${imgHtml}
+                    <div class="aw-card-body">
+                        <div class="title">${(c.title || 'Product').substring(0, 50)}</div>
+                        <div class="caption">${caption}</div>
+                        <div class="card-meta">
+                            <span class="aw-card-badge">${badge}</span>
+                            <span class="aw-card-timer" data-nb="${c.not_before || 0}">${cardTimer}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }
+        } else {
+            html += `<div class="aw-card empty">
+                <span>Slot ${i + 1} — waiting for discovery</span>
+            </div>`;
+        }
+    }
+
+    container.innerHTML = html;
+}
+
+function renderAwLog(log) {
+    const container = document.getElementById('awLog');
+    if (!log || log.length === 0) {
+        container.innerHTML = '<div class="aw-log-entry" style="color:var(--text-muted);">No activity yet</div>';
+        return;
+    }
+    container.innerHTML = log.map(entry => {
+        const d = new Date((entry.ts || 0) * 1000);
+        const ts = d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+        return `<div class="aw-log-entry"><span class="ts">${ts}</span>${entry.msg || ''}</div>`;
+    }).join('');
+}
+
+async function startAutoWorker() {
+    const btn = document.getElementById('awRunBtn');
+    btn.disabled = true;
+    btn.textContent = 'Starting...';
+
+    const isFashion = (accountNiche === 'fashion');
+    const spacing = Math.max(60, parseInt(document.getElementById('awSpacing').value) || 90);
+
+    let bodyObj = {
+        spacing_minutes: spacing,
+        account: currentAccount,
+    };
+
+    if (isFashion) {
+        const categories = Array.from(awSelectedCategories);
+        if (categories.length === 0) {
+            alert('Please select at least one category.');
+            btn.disabled = false;
+            btn.textContent = 'Run Auto Worker';
+            return;
+        }
+        bodyObj.categories = categories;
+    }
+
+    try {
+        const resp = await fetch(B + '/api/auto-worker/start', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(bodyObj),
+        });
+        const data = await resp.json();
+
+        if (data.ok) {
+            // Immediate refresh
+            setTimeout(loadAutoWorkerStatus, 1000);
+        } else {
+            alert(data.error || 'Failed to start auto-worker');
+        }
+    } catch (e) {
+        alert('Network error: ' + e.message);
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Run Auto Worker';
+}
+
+async function stopAutoWorker() {
+    const btn = document.getElementById('awStopBtn');
+    btn.textContent = 'Stopping...';
+
+    try {
+        const resp = await fetch(B + '/api/auto-worker/stop', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ account: currentAccount }),
+        });
+        const data = await resp.json();
+        if (data.ok) {
+            setTimeout(loadAutoWorkerStatus, 1000);
+        }
+    } catch (e) {
+        alert('Network error: ' + e.message);
+    }
+
+    btn.textContent = 'Stop';
+}
+
+// Update individual card timers every second (without full re-render)
+setInterval(() => {
+    document.querySelectorAll('.aw-card-timer[data-nb]').forEach(el => {
+        const nb = parseInt(el.dataset.nb);
+        if (!nb) return;
+        const now = Math.floor(Date.now() / 1000);
+        let diff = nb - now;
+        if (diff <= 0) {
+            el.textContent = 'Ready';
+            return;
+        }
+        const h = Math.floor(diff / 3600);
+        const m = Math.floor((diff % 3600) / 60);
+        const s = diff % 60;
+        el.textContent = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    });
+}, 1000);
+</script>
+{% elif not has_client_key %}
+<!-- No script needed when API key not configured -->
+{% else %}
+<!-- Not authenticated: account switcher still needs switchAccount -->
+<script>
+function switchTab(name) {}
+</script>
+{% endif %}
+
+</body>
+</html>

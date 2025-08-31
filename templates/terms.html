@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service — Arcadia Trends</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0a;
+            --surface: #161616;
+            --border: #2a2a2a;
+            --text: #f0f0f0;
+            --text-muted: #888;
+            --pink: #FE2C55;
+            --pink-glow: rgba(254, 44, 85, 0.15);
+            --cyan: #25F4EE;
+        }
+        body {
+            font-family: 'Segoe UI', -apple-system, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            background: rgba(10,10,10,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .brand-icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--cyan), var(--pink));
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+        }
+        .brand-tag {
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: var(--pink-glow);
+            color: var(--pink);
+            font-weight: 600;
+        }
+        .topbar-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-left: 16px;
+            transition: color 0.2s;
+        }
+        .topbar-nav a:hover { color: var(--text); }
+        .content {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+        .content h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--cyan), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .effective-date {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 36px;
+        }
+        .content h2 {
+            font-size: 1.15rem;
+            margin: 32px 0 12px;
+            color: var(--text);
+        }
+        .content p, .content li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        .content ul {
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+        .content a { color: var(--cyan); text-decoration: underline; }
+        footer {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        footer a { color: var(--text-muted); text-decoration: none; margin: 0 12px; }
+        footer a:hover { color: var(--text); }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="brand">
+        <div class="brand-icon">&#9835;</div>
+        <span>Arcadia Trends</span>
+        <span class="brand-tag">TikTok</span>
+    </div>
+    <div class="topbar-nav">
+        <a href="{{ B }}/">Home</a>
+        <a href="{{ B }}/dashboard">Dashboard</a>
+        <a href="{{ B }}/privacy">Privacy</a>
+    </div>
+</div>
+
+<div class="content">
+    <h1>Terms of Service</h1>
+    <p class="effective-date">Effective Date: March 1, 2026</p>
+
+    <p>Welcome to Arcadia Trends ("we," "us," or "our"). These Terms of Service ("Terms") govern your access to and use of the Arcadia Trends application, website, and related services (collectively, the "Service"). By using the Service, you agree to be bound by these Terms.</p>
+
+    <h2>1. Description of the Service</h2>
+    <p>Arcadia Trends is a content sharing tool that allows users to create and publish content to their TikTok accounts. The Service enables users to:</p>
+    <ul>
+        <li>Generate TikTok posts from product links (photo carousels, single images, or slideshow videos)</li>
+        <li>Create themed video content with custom text overlays, backgrounds, and audio</li>
+        <li>Manage content queues and schedule posts</li>
+        <li>Connect and manage multiple TikTok accounts</li>
+    </ul>
+    <p>The Service uses TikTok's official Login Kit and Content Posting API to share content on your behalf. All content is posted to your TikTok account only with your explicit authorization.</p>
+
+    <h2>2. TikTok Account Authorization</h2>
+    <p>To use the Service, you must authorize Arcadia Trends to access your TikTok account through TikTok's official OAuth process. When you connect your account, you grant us permission to:</p>
+    <ul>
+        <li>Upload photos and videos to your TikTok account</li>
+        <li>Access your basic profile information (display name, avatar) to display within the app</li>
+    </ul>
+    <p>You may revoke this access at any time by disconnecting the Service from your TikTok account settings. We do not access your TikTok messages, followers list, or any content not created through our Service.</p>
+
+    <h2>3. User Responsibilities</h2>
+    <p>You are responsible for:</p>
+    <ul>
+        <li>All content you create and post through the Service</li>
+        <li>Ensuring your content complies with <a href="https://www.tiktok.com/community-guidelines" target="_blank">TikTok's Community Guidelines</a></li>
+        <li>Accurately setting privacy levels, interaction permissions, and commercial content disclosures for each post</li>
+        <li>Ensuring you have the right to use any product images, text, or media included in your posts</li>
+        <li>Maintaining the security of your account credentials</li>
+    </ul>
+
+    <h2>4. Content and Intellectual Property</h2>
+    <p>You retain ownership of all content you create through the Service. By using the Service to post content to TikTok, you acknowledge that your content becomes subject to <a href="https://www.tiktok.com/legal/terms-of-service" target="_blank">TikTok's Terms of Service</a>.</p>
+    <p>The Service may generate captions, descriptions, or other suggested text based on product information. You may edit all generated content before posting and are responsible for reviewing it for accuracy.</p>
+
+    <h2>5. Privacy and Data</h2>
+    <p>Your use of the Service is also governed by our <a href="{{ B }}/privacy">Privacy Policy</a>, which describes how we collect, use, and protect your data. The Privacy Policy is incorporated into these Terms by reference.</p>
+
+    <h2>6. Content Sharing Controls</h2>
+    <p>For every piece of content shared through the Service, you must:</p>
+    <ul>
+        <li>Select a privacy/visibility level (public, friends only, or private) — no default is set</li>
+        <li>Configure interaction settings (comments, duets, stitches) — all are off by default</li>
+        <li>Disclose commercial content when your post promotes goods or services in exchange for compensation</li>
+    </ul>
+    <p>These controls are provided in accordance with TikTok's Content Sharing Guidelines.</p>
+
+    <h2>7. Prohibited Uses</h2>
+    <p>You may not use the Service to:</p>
+    <ul>
+        <li>Post content that violates TikTok's Community Guidelines or any applicable law</li>
+        <li>Impersonate other individuals or brands</li>
+        <li>Share misleading, deceptive, or fraudulent content</li>
+        <li>Engage in spam, including posting repetitive or bulk unsolicited content</li>
+        <li>Circumvent any rate limits, content policies, or technical restrictions imposed by TikTok</li>
+        <li>Use the Service for any illegal purpose</li>
+    </ul>
+
+    <h2>8. Service Availability and Modifications</h2>
+    <p>We strive to maintain the Service but do not guarantee uninterrupted availability. We may modify, suspend, or discontinue any part of the Service at any time. Changes to these Terms will be posted on this page with an updated effective date.</p>
+
+    <h2>9. Limitation of Liability</h2>
+    <p>The Service is provided "as is" without warranties of any kind. To the fullest extent permitted by law, Arcadia Trends shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the Service, including but not limited to loss of content, account restrictions imposed by TikTok, or interruptions in service.</p>
+
+    <h2>10. Termination</h2>
+    <p>We may terminate or suspend your access to the Service at any time for violation of these Terms. You may stop using the Service at any time by disconnecting your TikTok account and ceasing to access the Service.</p>
+
+    <h2>11. Contact</h2>
+    <p>For questions about these Terms, contact us at:</p>
+    <p>Email: support@arcadiatrends.online</p>
+</div>
+
+<footer>
+    <div style="margin-bottom:10px;">
+        <a href="{{ B }}/terms">Terms of Service</a>
+        <span style="opacity:0.3;">|</span>
+        <a href="{{ B }}/privacy">Privacy Policy</a>
+        <span style="opacity:0.3;">|</span>
+        <a href="{{ B }}/">Home</a>
+    </div>
+    <div>&copy; 2026 Arcadia Trends &mdash; arcadiatrends.online</div>
+</footer>
+
+</body>
+</html>
